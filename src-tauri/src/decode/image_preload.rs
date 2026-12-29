@@ -390,7 +390,15 @@ pub fn start_preload_worker(app_handle: AppHandle) {
 }
 
 #[tauri::command]
-pub fn preload_images(anchor: String, paths: Vec<String>, state: tauri::State<'_, AppState>) {
+pub fn preload_images(
+    anchor: String,
+    paths: Vec<String>,
+    state: tauri::State<'_, AppState>,
+    app_handle: AppHandle,
+) {
+    for path in &paths {
+        crate::integrations::immich::prefetch_proxy(&app_handle, parse_virtual_path(path).0);
+    }
     let source = |path: &str| parse_virtual_path(path).0.to_string_lossy().to_string();
     state.image_preloader.request(
         &source(&anchor),

@@ -31,12 +31,14 @@ type Finished = Shared<BoxFuture<'static, Result<(), String>>>;
 enum Lane {
     Open,
     Background,
+    Quiet,
 }
 
 struct Download {
     cancel: Arc<Notify>,
     promote: Arc<Notify>,
     finished: Finished,
+    quiet: bool,
 }
 
 static DOWNLOADS: LazyLock<Mutex<HashMap<PathBuf, Download>>> = LazyLock::new(Default::default);
@@ -64,6 +66,15 @@ pub async fn ensure_editable(app_handle: &AppHandle, path: &Path) -> Result<(), 
             ensure_local(app_handle, path).await
         }
     }
+}
+
+pub fn prefetch_proxy(app_handle: &AppHandle, path: PathBuf) {
+    let app_handle = app_handle.clone();
+    tauri::async_runtime::spawn(async move {
+        if let Err(e) = ensure_proxy(&app_handle, &path, Lane::Quiet).await {
+            log::debug!("Could not prefetch {}: {e}", path.display());
+        }
+    });
 }
 
 async fn ensure_proxy(app_handle: &AppHandle, path: &Path, lane: Lane) -> Result<bool, String> {
@@ -128,10 +139,13 @@ async fn download(
 ) -> Result<(), String> {
     let finished = {
         let mut downloads = downloads();
-        match downloads.get(path) {
+        match downloads.get_mut(path) {
             Some(download) => {
                 if lane == Lane::Open {
                     download.promote.notify_one();
+                    if std::mem::take(&mut download.quiet) {
+                        report_queued(app_handle, path);
+                    }
                 }
                 download.finished.clone()
             }
@@ -156,6 +170,7 @@ async fn download(
                         cancel,
                         promote,
                         finished: finished.clone(),
+                        quiet: lane == Lane::Quiet,
                     },
                 );
                 finished
@@ -176,6 +191,14 @@ fn report(app_handle: &AppHandle, path: &Path, mut payload: Value) {
     let _ = app_handle.emit("immich-download", payload);
 }
 
+fn report_queued(app_handle: &AppHandle, path: &Path) {
+    report(
+        app_handle,
+        path,
+        json!({ "state": "queued", "video": crate::decode::formats::is_video_file(path) }),
+    );
+}
+
 async fn run(
     app_handle: AppHandle,
     session: Arc<Session>,
@@ -185,16 +208,19 @@ async fn run(
     cancel: Arc<Notify>,
     promote: Arc<Notify>,
 ) -> Result<(), String> {
-    report(
-        &app_handle,
-        &path,
-        json!({ "state": "queued", "video": crate::decode::formats::is_video_file(&path) }),
-    );
+    if lane != Lane::Quiet {
+        report_queued(&app_handle, &path);
+    }
     let result = tokio::select! {
         result = fetch(&app_handle, &session, &asset_id, &path, lane, &promote) => result,
         () = cancel.notified() => Err(CANCELLED.to_string()),
     };
-    downloads().remove(&path);
+    let quiet = downloads()
+        .remove(&path)
+        .is_some_and(|download| download.quiet);
+    if quiet {
+        return result;
+    }
     let state = match &result {
         Ok(()) => "done",
         Err(e) if e == CANCELLED => "cancelled",
@@ -218,7 +244,7 @@ async fn fetch(
 ) -> Result<(), String> {
     let _slot = match lane {
         Lane::Open => None,
-        Lane::Background => tokio::select! {
+        Lane::Background | Lane::Quiet => tokio::select! {
             slot = SLOTS.acquire() => Some(slot.map_err(|e| e.to_string())?),
             () = promote.notified() => None,
         },
@@ -236,6 +262,10 @@ async fn fetch(
             return;
         }
         reported = Some(Instant::now());
+        let quiet = downloads().get(path).is_some_and(|download| download.quiet);
+        if quiet {
+            return;
+        }
         report(
             app_handle,
             path,
