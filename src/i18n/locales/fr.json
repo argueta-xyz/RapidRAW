@@ -1093,6 +1093,8 @@
     },
     "toolbar": {
       "history": "Historique",
+      "photoProxy": "Proxy",
+      "photoProxyTooltip": "Vous modifiez une copie réduite de cette photo. Les exports utilisent l'original.",
       "switchToVariant": "Passer à {{label}}",
       "tooltips": {
         "aperture": "Ouverture",

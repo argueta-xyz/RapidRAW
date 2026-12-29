@@ -1045,6 +1045,8 @@
     },
     "toolbar": {
       "history": "Geschiedenis",
+      "photoProxy": "Proxy",
+      "photoProxyTooltip": "Je bewerkt een kleinere kopie van deze foto. Exports gebruiken het origineel.",
       "switchToVariant": "Overschakelen naar {{label}}",
       "tooltips": {
         "aperture": "Diafragma",

@@ -1141,6 +1141,8 @@
     },
     "toolbar": {
       "history": "Istorija",
+      "photoProxy": "Tarpinė kopija",
+      "photoProxyTooltip": "Redaguojate mažesnę šios nuotraukos kopiją. Eksportuojant naudojamas originalas.",
       "switchToVariant": "Perjungti į {{label}}",
       "tooltips": {
         "aperture": "Diafragma",

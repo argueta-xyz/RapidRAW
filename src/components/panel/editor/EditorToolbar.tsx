@@ -316,6 +316,19 @@ const EditorToolbar = memo(
           )}
         </div>
 
+        {selectedImage.isPhotoProxy && (
+          <Text
+            as="div"
+            variant={TextVariants.small}
+            color={TextColors.accent}
+            weight={TextWeights.bold}
+            className="ml-2 shrink-0 bg-accent/20 px-2 py-0.5 rounded-full cursor-default"
+            data-tooltip={t('editor.toolbar.photoProxyTooltip')}
+          >
+            {t('editor.toolbar.photoProxy')}
+          </Text>
+        )}
+
         {isVirtualCopy && (
           <Text
             as="div"

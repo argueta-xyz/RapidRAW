@@ -1141,6 +1141,8 @@
     },
     "toolbar": {
       "history": "Historie",
+      "photoProxy": "Proxy",
+      "photoProxyTooltip": "Upravujete menší kopii této fotografie. Export používá originál.",
       "switchToVariant": "Přepnout na {{label}}",
       "tooltips": {
         "aperture": "Clona",

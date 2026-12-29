@@ -1237,6 +1237,8 @@
     },
     "toolbar": {
       "history": "السجل",
+      "photoProxy": "بروكسي",
+      "photoProxyTooltip": "أنت تعدّل نسخة أصغر من هذه الصورة. يستخدم التصدير الملف الأصلي.",
       "switchToVariant": "التبديل إلى {{label}}",
       "tooltips": {
         "aperture": "فتحة العدسة",

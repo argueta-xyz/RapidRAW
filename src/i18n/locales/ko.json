@@ -1045,6 +1045,8 @@
     },
     "toolbar": {
       "history": "기록",
+      "photoProxy": "프록시",
+      "photoProxyTooltip": "이 사진의 축소된 사본을 편집하고 있습니다. 내보내기에는 원본이 사용됩니다.",
       "switchToVariant": "{{label}}(으)로 전환",
       "tooltips": {
         "aperture": "조리개",

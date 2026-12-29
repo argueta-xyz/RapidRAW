@@ -1045,6 +1045,8 @@
     },
     "toolbar": {
       "history": "History",
+      "photoProxy": "Proxy",
+      "photoProxyTooltip": "You're editing a smaller copy of this photo. Exports use the original.",
       "switchToVariant": "Switch to {{label}}",
       "tooltips": {
         "aperture": "Aperture",

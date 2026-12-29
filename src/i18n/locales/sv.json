@@ -1045,6 +1045,8 @@
     },
     "toolbar": {
       "history": "Historik",
+      "photoProxy": "Proxy",
+      "photoProxyTooltip": "Du redigerar en mindre kopia av det här fotot. Export använder originalet.",
       "switchToVariant": "Byt till {{label}}",
       "tooltips": {
         "aperture": "Bländare",

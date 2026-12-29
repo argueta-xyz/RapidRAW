@@ -1045,6 +1045,8 @@
     },
     "toolbar": {
       "history": "Verlauf",
+      "photoProxy": "Proxy",
+      "photoProxyTooltip": "Du bearbeitest eine kleinere Kopie dieses Fotos. Exporte verwenden das Original.",
       "switchToVariant": "Zu {{label}} wechseln",
       "tooltips": {
         "aperture": "Blende",

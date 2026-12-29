@@ -1141,6 +1141,8 @@
     },
     "toolbar": {
       "history": "Historia",
+      "photoProxy": "Proxy",
+      "photoProxyTooltip": "Edytujesz mniejszą kopię tego zdjęcia. Eksport używa oryginału.",
       "switchToVariant": "Przełącz na {{label}}",
       "tooltips": {
         "aperture": "Przysłona",

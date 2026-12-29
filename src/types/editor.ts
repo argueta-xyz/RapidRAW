@@ -35,6 +35,7 @@ export interface SelectedImage {
   height: number;
   isRaw: boolean;
   isReady: boolean;
+  isPhotoProxy?: boolean;
   metadata?: any;
   original_base64?: string;
   path: string;

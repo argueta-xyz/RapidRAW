@@ -1045,6 +1045,8 @@
     },
     "toolbar": {
       "history": "Lịch sử",
+      "photoProxy": "Bản xem nhẹ",
+      "photoProxyTooltip": "Bạn đang chỉnh sửa một bản sao nhỏ hơn của ảnh này. Khi xuất sẽ dùng bản gốc.",
       "switchToVariant": "Chuyển sang {{label}}",
       "tooltips": {
         "aperture": "Khẩu độ",

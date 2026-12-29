@@ -1045,6 +1045,8 @@
     },
     "toolbar": {
       "history": "历史记录",
+      "photoProxy": "代理",
+      "photoProxyTooltip": "您正在编辑此照片的缩小副本。导出时使用原始文件。",
       "switchToVariant": "切换到 {{label}}",
       "tooltips": {
         "aperture": "光圈",

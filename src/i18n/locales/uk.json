@@ -1141,6 +1141,8 @@
     },
     "toolbar": {
       "history": "Історія",
+      "photoProxy": "Проксі",
+      "photoProxyTooltip": "Ви редагуєте зменшену копію цього фото. Для експорту використовується оригінал.",
       "switchToVariant": "Перемкнути на {{label}}",
       "tooltips": {
         "aperture": "Діафрагма",

@@ -1045,6 +1045,8 @@
     },
     "toolbar": {
       "history": "Geçmiş",
+      "photoProxy": "Vekil",
+      "photoProxyTooltip": "Bu fotoğrafın daha küçük bir kopyasını düzenliyorsunuz. Dışa aktarımlar orijinali kullanır.",
       "switchToVariant": "{{label}} görünümüne geç",
       "tooltips": {
         "aperture": "Diyafram",

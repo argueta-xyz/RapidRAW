@@ -1141,6 +1141,8 @@
     },
     "toolbar": {
       "history": "История",
+      "photoProxy": "Прокси",
+      "photoProxyTooltip": "Вы редактируете уменьшенную копию этого фото. При экспорте используется оригинал.",
       "switchToVariant": "Переключиться на {{label}}",
       "tooltips": {
         "aperture": "Диафрагма",

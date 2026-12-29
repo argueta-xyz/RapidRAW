@@ -88,6 +88,7 @@ export function useImageLoader(cachedEditStateRef: React.RefObject<any>) {
                   height: loadImageResult.height,
                   isRaw: loadImageResult.is_raw,
                   isReady: true,
+                  isPhotoProxy: loadImageResult.is_photo_proxy,
                   metadata: loadImageResult.metadata,
                   width: loadImageResult.width,
                 },
