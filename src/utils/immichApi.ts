@@ -15,6 +15,7 @@ const ImmichInvokes = {
   GetApiKey: 'immich_get_api_key',
   SetApiKey: 'immich_set_api_key',
   TestConnection: 'immich_test_connection',
+  TestPreviewServer: 'immich_test_preview_server',
   ListAlbums: 'immich_list_albums',
   CreateAlbum: 'immich_create_album',
   GetImages: 'immich_get_images',
@@ -33,6 +34,8 @@ export const DEFAULT_IMMICH_SETTINGS: ImmichSettings = {
   cacheLimitGb: 20,
   exportAlbum: 'source',
   exportWithOriginal: true,
+  photoProxies: false,
+  previewServerUrl: '',
 };
 
 export interface ImmichApiKeyInfo {
@@ -115,6 +118,9 @@ export const setImmichApiKey = (apiKey: string) => invoke<ImmichApiKeyInfo>(Immi
 
 export const testImmichConnection = (serverUrl: string, apiKey: string) =>
   invoke<ImmichConnectionInfo>(ImmichInvokes.TestConnection, { serverUrl, apiKey });
+
+export const testPreviewServer = (serverUrl: string, apiKey: string) =>
+  invoke<void>(ImmichInvokes.TestPreviewServer, { serverUrl, apiKey });
 
 export const listImmichAlbums = () => invoke<ImmichAlbum[]>(ImmichInvokes.ListAlbums);
 

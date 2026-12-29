@@ -1296,6 +1296,8 @@
       "connected": "Connectat com a {{user}} (Immich {{version}})",
       "keyInFile": "Desada en un fitxer que només tu pots llegir, ja que no hi ha cap magatzem de credencials disponible.",
       "keyInStore": "Desada al magatzem de credencials del sistema.",
+      "photoProxies": "Intermediaris de fotos",
+      "photoProxiesDesc": "Obre còpies petites de les fotos RAW en lloc de baixar els originals. Les exportacions continuen baixant i fent servir els originals.",
       "save": "Desa",
       "saved": "Desat.",
       "serverUrl": "Adreça del servidor",
@@ -1304,7 +1306,10 @@
       "title": "Immich",
       "working": "Treballant…",
       "tooltip": "Explora i edita les fotos del teu servidor Immich. Els originals es descarreguen quan els obres. Les edicions es desen a Immich, de manera que coincideixen a tots els ordinadors.",
-      "keyInFileTooltip": "A KDE, activa la interfície Secret Service a la configuració de KDE Wallet i torna a desar."
+      "keyInFileTooltip": "A KDE, activa la interfície Secret Service a la configuració de KDE Wallet i torna a desar.",
+      "previewServer": "Adreça del servidor de previsualitzacions",
+      "previewServerConnected": "Connectat al servidor de previsualitzacions",
+      "previewServerDesc": "L'adreça del servidor de previsualitzacions de RapidRAW que s'executa al costat d'Immich. Introdueix-la sense /previews."
     },
     "sync": {
       "offline": "Sense connexió",

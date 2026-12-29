@@ -1346,6 +1346,8 @@
       "connected": "Połączono jako {{user}} (Immich {{version}})",
       "keyInFile": "Zapisano w pliku, który możesz odczytać tylko Ty, ponieważ brak magazynu poświadczeń.",
       "keyInStore": "Zapisano w systemowym magazynie poświadczeń.",
+      "photoProxies": "Proxy zdjęć",
+      "photoProxiesDesc": "Otwiera małe kopie zdjęć RAW zamiast pobierać oryginały. Eksport nadal pobiera oryginały i ich używa.",
       "save": "Zapisz",
       "saved": "Zapisano.",
       "serverUrl": "Adres serwera",
@@ -1354,7 +1356,10 @@
       "title": "Immich",
       "working": "Przetwarzanie…",
       "tooltip": "Przeglądaj i edytuj zdjęcia z serwera Immich. Oryginały są pobierane przy otwarciu. Edycje są zapisywane w Immich, więc są takie same na każdym komputerze.",
-      "keyInFileTooltip": "W KDE włącz interfejs Secret Service w ustawieniach Portfela KDE i zapisz ponownie."
+      "keyInFileTooltip": "W KDE włącz interfejs Secret Service w ustawieniach Portfela KDE i zapisz ponownie.",
+      "previewServer": "Adres serwera podglądów",
+      "previewServerConnected": "Połączono z serwerem podglądów",
+      "previewServerDesc": "Adres serwera podglądów RapidRAW działającego obok Immich. Wpisz go bez /previews."
     },
     "sync": {
       "offline": "Offline",

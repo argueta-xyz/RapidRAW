@@ -1246,6 +1246,8 @@
       "connected": "{{user}} olarak bağlandı (Immich {{version}})",
       "keyInFile": "Kimlik bilgisi deposu bulunmadığından yalnızca sizin okuyabileceğiniz bir dosyada saklanır.",
       "keyInStore": "Sistemin kimlik bilgisi deposunda saklanır.",
+      "photoProxies": "Fotoğraf Vekilleri",
+      "photoProxiesDesc": "Orijinalleri indirmek yerine RAW fotoğrafların küçük kopyalarını açar. Dışa aktarımlar yine de orijinalleri indirir ve kullanır.",
       "save": "Kaydet",
       "saved": "Kaydedildi.",
       "serverUrl": "Sunucu Adresi",
@@ -1254,7 +1256,10 @@
       "title": "Immich",
       "working": "Çalışıyor…",
       "tooltip": "Immich sunucunuzdaki fotoğraflara göz atın ve düzenleyin. Orijinaller açtığınızda indirilir. Düzenlemeler Immich'te kaydedilir, böylece her bilgisayarda aynı olur.",
-      "keyInFileTooltip": "KDE'de, KDE Wallet ayarlarında Secret Service arayüzünü açın ve tekrar kaydedin."
+      "keyInFileTooltip": "KDE'de, KDE Wallet ayarlarında Secret Service arayüzünü açın ve tekrar kaydedin.",
+      "previewServer": "Önizleme Sunucusu Adresi",
+      "previewServerConnected": "Önizleme sunucusuna bağlandı",
+      "previewServerDesc": "Immich'in yanında çalışan RapidRAW önizleme sunucusunun adresi. /previews olmadan girin."
     },
     "sync": {
       "offline": "Çevrimdışı",

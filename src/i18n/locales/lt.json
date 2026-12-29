@@ -1346,6 +1346,8 @@
       "connected": "Prisijungta kaip {{user}} (Immich {{version}})",
       "keyInFile": "Išsaugota faile, kurį galite skaityti tik jūs, nes kredencialų saugykla nepasiekiama.",
       "keyInStore": "Išsaugota sistemos kredencialų saugykloje.",
+      "photoProxies": "Nuotraukų tarpinės kopijos",
+      "photoProxiesDesc": "Atveria mažas RAW nuotraukų kopijas, užuot atsisiuntus originalus. Eksportuojant originalai vis tiek atsisiunčiami ir naudojami.",
       "save": "Išsaugoti",
       "saved": "Išsaugota.",
       "serverUrl": "Serverio adresas",
@@ -1354,7 +1356,10 @@
       "title": "Immich",
       "working": "Vykdoma…",
       "tooltip": "Naršykite ir redaguokite nuotraukas savo Immich serveryje. Originalai atsisiunčiami juos atidarius. Pakeitimai išsaugomi Immich, todėl jie vienodi kiekviename kompiuteryje.",
-      "keyInFileTooltip": "KDE aplinkoje įjunkite „Secret Service“ sąsają KDE Wallet nustatymuose ir išsaugokite iš naujo."
+      "keyInFileTooltip": "KDE aplinkoje įjunkite „Secret Service“ sąsają KDE Wallet nustatymuose ir išsaugokite iš naujo.",
+      "previewServer": "Peržiūrų serverio adresas",
+      "previewServerConnected": "Prisijungta prie peržiūrų serverio",
+      "previewServerDesc": "Šalia „Immich“ veikiančio RapidRAW peržiūrų serverio adresas. Įveskite jį be /previews."
     },
     "sync": {
       "offline": "Nepasiekiamas (Offline)",

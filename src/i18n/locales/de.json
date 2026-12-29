@@ -1246,6 +1246,8 @@
       "connected": "Verbunden als {{user}} (Immich {{version}})",
       "keyInFile": "In einer Datei gespeichert, die nur du lesen kannst, da kein Schlüsselbund verfügbar ist.",
       "keyInStore": "Im Schlüsselbund des Systems gespeichert.",
+      "photoProxies": "Foto-Proxys",
+      "photoProxiesDesc": "Öffnet kleine Kopien von RAW-Fotos, statt die Originale herunterzuladen. Exporte laden weiterhin die Originale herunter und verwenden sie.",
       "save": "Speichern",
       "saved": "Gespeichert.",
       "serverUrl": "Serveradresse",
@@ -1254,7 +1256,10 @@
       "title": "Immich",
       "working": "Einen Moment…",
       "tooltip": "Durchsuche und bearbeite die Fotos auf deinem Immich-Server. Originale werden beim Öffnen heruntergeladen. Bearbeitungen werden in Immich gespeichert und sind so auf jedem Rechner gleich.",
-      "keyInFileTooltip": "Unter KDE in den Einstellungen der KDE-Brieftasche die Secret-Service-Schnittstelle einschalten und erneut speichern."
+      "keyInFileTooltip": "Unter KDE in den Einstellungen der KDE-Brieftasche die Secret-Service-Schnittstelle einschalten und erneut speichern.",
+      "previewServer": "Adresse des Vorschauservers",
+      "previewServerConnected": "Mit dem Vorschauserver verbunden",
+      "previewServerDesc": "Die Adresse des RapidRAW-Vorschauservers, der neben Immich läuft. Gib sie ohne /previews ein."
     },
     "sync": {
       "offline": "Offline",

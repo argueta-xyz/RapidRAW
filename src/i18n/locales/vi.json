@@ -1246,6 +1246,8 @@
       "connected": "Đã kết nối với tên {{user}} (Immich {{version}})",
       "keyInFile": "Lưu trong một tệp chỉ bạn đọc được, vì máy không có kho lưu mật khẩu.",
       "keyInStore": "Lưu trong kho mật khẩu của hệ thống.",
+      "photoProxies": "Bản xem nhẹ của ảnh",
+      "photoProxiesDesc": "Mở các bản sao nhỏ của ảnh RAW thay vì tải bản gốc. Khi xuất vẫn tải và dùng bản gốc.",
       "save": "Lưu",
       "saved": "Đã lưu.",
       "serverUrl": "Địa chỉ máy chủ",
@@ -1254,7 +1256,10 @@
       "title": "Immich",
       "working": "Đang xử lý…",
       "tooltip": "Duyệt và chỉnh ảnh trên máy chủ Immich của bạn. Ảnh gốc được tải về khi bạn mở. Chỉnh sửa được lưu trên Immich nên giống nhau trên mọi máy tính.",
-      "keyInFileTooltip": "Trên KDE, hãy bật giao diện Secret Service trong cài đặt KDE Wallet rồi lưu lại."
+      "keyInFileTooltip": "Trên KDE, hãy bật giao diện Secret Service trong cài đặt KDE Wallet rồi lưu lại.",
+      "previewServer": "Địa chỉ máy chủ xem trước",
+      "previewServerConnected": "Đã kết nối với máy chủ xem trước",
+      "previewServerDesc": "Địa chỉ của máy chủ xem trước RapidRAW chạy cạnh Immich. Nhập địa chỉ không kèm /previews."
     },
     "sync": {
       "offline": "Mất kết nối",

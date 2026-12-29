@@ -1246,6 +1246,8 @@
       "connected": "{{user}} として接続しました (Immich {{version}})",
       "keyInFile": "資格情報ストアが利用できないため、本人だけが読めるファイルに保存されています。",
       "keyInStore": "システムの資格情報ストアに保存されています。",
+      "photoProxies": "写真プロキシ",
+      "photoProxiesDesc": "元のファイルをダウンロードせずに、RAW 写真の小さなコピーを開きます。書き出し時には元のファイルをダウンロードして使用します。",
       "save": "保存",
       "saved": "保存しました。",
       "serverUrl": "サーバーアドレス",
@@ -1254,7 +1256,10 @@
       "title": "Immich",
       "working": "処理中…",
       "tooltip": "Immich サーバーの写真を閲覧して編集できます。オリジナルは開いたときにダウンロードされます。編集内容は Immich に保存されるため、どのコンピューターでも同じになります。",
-      "keyInFileTooltip": "KDE の場合は、KDE ウォレットの設定で Secret Service インターフェースを有効にしてから、もう一度保存してください。"
+      "keyInFileTooltip": "KDE の場合は、KDE ウォレットの設定で Secret Service インターフェースを有効にしてから、もう一度保存してください。",
+      "previewServer": "プレビューサーバーのアドレス",
+      "previewServerConnected": "プレビューサーバーに接続しました",
+      "previewServerDesc": "Immich と並行して動作する RapidRAW プレビューサーバーのアドレスです。/previews を付けずに入力してください。"
     },
     "sync": {
       "offline": "オフライン",

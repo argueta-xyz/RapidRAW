@@ -1246,6 +1246,8 @@
       "connected": "Verbonden als {{user}} (Immich {{version}})",
       "keyInFile": "Opgeslagen in een bestand dat alleen jij kunt lezen, omdat er geen sleutelopslag beschikbaar is.",
       "keyInStore": "Opgeslagen in de sleutelopslag van het systeem.",
+      "photoProxies": "Fotoproxy's",
+      "photoProxiesDesc": "Opent kleine kopieën van RAW-foto's in plaats van de originelen te downloaden. Exports downloaden en gebruiken nog steeds de originelen.",
       "save": "Opslaan",
       "saved": "Opgeslagen.",
       "serverUrl": "Serveradres",
@@ -1254,7 +1256,10 @@
       "title": "Immich",
       "working": "Bezig…",
       "tooltip": "Blader door en bewerk de foto's op je Immich-server. Originelen worden gedownload als je ze opent. Bewerkingen worden in Immich opgeslagen, zodat ze op elke computer hetzelfde zijn.",
-      "keyInFileTooltip": "Zet in KDE de Secret Service-interface aan in de instellingen van KDE Wallet en sla opnieuw op."
+      "keyInFileTooltip": "Zet in KDE de Secret Service-interface aan in de instellingen van KDE Wallet en sla opnieuw op.",
+      "previewServer": "Adres van de voorvertoningsserver",
+      "previewServerConnected": "Verbonden met de voorvertoningsserver",
+      "previewServerDesc": "Het adres van de RapidRAW-voorvertoningsserver die naast Immich draait. Vul het in zonder /previews."
     },
     "sync": {
       "offline": "Offline",

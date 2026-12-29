@@ -1296,6 +1296,8 @@
       "connected": "Conectado como {{user}} (Immich {{version}})",
       "keyInFile": "Guardada en un archivo que solo tú puedes leer, ya que no hay ningún almacén de credenciales disponible.",
       "keyInStore": "Guardada en el almacén de credenciales del sistema.",
+      "photoProxies": "Proxies de fotos",
+      "photoProxiesDesc": "Abre copias pequeñas de las fotos RAW en lugar de descargar los originales. Las exportaciones siguen descargando y usando los originales.",
       "save": "Guardar",
       "saved": "Guardado.",
       "serverUrl": "Dirección del servidor",
@@ -1304,7 +1306,10 @@
       "title": "Immich",
       "working": "Procesando…",
       "tooltip": "Explora y edita las fotos de tu servidor Immich. Los originales se descargan al abrirlos. Las ediciones se guardan en Immich, así que coinciden en todos los equipos.",
-      "keyInFileTooltip": "En KDE, activa la interfaz Secret Service en la configuración de KDE Wallet y vuelve a guardar."
+      "keyInFileTooltip": "En KDE, activa la interfaz Secret Service en la configuración de KDE Wallet y vuelve a guardar.",
+      "previewServer": "Dirección del servidor de vistas previas",
+      "previewServerConnected": "Conectado al servidor de vistas previas",
+      "previewServerDesc": "La dirección del servidor de vistas previas de RapidRAW que se ejecuta junto a Immich. Introdúcela sin /previews."
     },
     "sync": {
       "offline": "Sin conexión",

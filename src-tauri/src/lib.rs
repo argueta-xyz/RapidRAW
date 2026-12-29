@@ -866,6 +866,7 @@ pub fn run() {
             integrations::immich::commands::immich_get_api_key,
             integrations::immich::commands::immich_set_api_key,
             integrations::immich::commands::immich_test_connection,
+            integrations::immich::commands::immich_test_preview_server,
             integrations::immich::commands::immich_list_albums,
             integrations::immich::commands::immich_create_album,
             integrations::immich::commands::immich_get_images,

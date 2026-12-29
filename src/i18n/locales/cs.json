@@ -1346,6 +1346,8 @@
       "connected": "Připojeno jako {{user}} (Immich {{version}})",
       "keyInFile": "Uloženo v souboru, který můžete číst jen vy, protože není k dispozici úložiště přihlašovacích údajů.",
       "keyInStore": "Uloženo v systémovém úložišti přihlašovacích údajů.",
+      "photoProxies": "Proxy fotek",
+      "photoProxiesDesc": "Otevírá malé kopie fotografií RAW místo stahování originálů. Export originály stále stahuje a používá.",
       "save": "Uložit",
       "saved": "Uloženo.",
       "serverUrl": "Adresa serveru",
@@ -1354,7 +1356,10 @@
       "title": "Immich",
       "working": "Pracuji…",
       "tooltip": "Procházejte a upravujte fotky na svém serveru Immich. Originály se stahují při otevření. Úpravy se ukládají do Immiche, takže jsou stejné na každém počítači.",
-      "keyInFileTooltip": "V KDE zapněte rozhraní Secret Service v nastavení KDE Wallet a uložte znovu."
+      "keyInFileTooltip": "V KDE zapněte rozhraní Secret Service v nastavení KDE Wallet a uložte znovu.",
+      "previewServer": "Adresa serveru náhledů",
+      "previewServerConnected": "Připojeno k serveru náhledů",
+      "previewServerDesc": "Adresa serveru náhledů RapidRAW, který běží vedle Immich. Zadejte ji bez /previews."
     },
     "sync": {
       "offline": "Offline",

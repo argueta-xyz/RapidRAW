@@ -1246,6 +1246,8 @@
       "connected": "{{user}}(으)로 연결됨 (Immich {{version}})",
       "keyInFile": "사용 가능한 자격 증명 저장소가 없어 본인만 읽을 수 있는 파일에 저장되었습니다.",
       "keyInStore": "시스템 자격 증명 저장소에 저장됨.",
+      "photoProxies": "사진 프록시",
+      "photoProxiesDesc": "원본을 다운로드하는 대신 RAW 사진의 작은 사본을 엽니다. 내보낼 때는 원본을 다운로드하여 사용합니다.",
       "save": "저장",
       "saved": "저장됨.",
       "serverUrl": "서버 주소",
@@ -1254,7 +1256,10 @@
       "title": "Immich",
       "working": "처리 중…",
       "tooltip": "Immich 서버의 사진을 둘러보고 편집하세요. 원본은 열 때 다운로드됩니다. 편집 내용은 Immich에 저장되어 모든 컴퓨터에서 동일하게 보입니다.",
-      "keyInFileTooltip": "KDE에서는 KDE 지갑 설정에서 Secret Service 인터페이스를 켠 뒤 다시 저장하세요."
+      "keyInFileTooltip": "KDE에서는 KDE 지갑 설정에서 Secret Service 인터페이스를 켠 뒤 다시 저장하세요.",
+      "previewServer": "미리보기 서버 주소",
+      "previewServerConnected": "미리보기 서버에 연결됨",
+      "previewServerDesc": "Immich와 함께 실행되는 RapidRAW 미리보기 서버의 주소입니다. /previews 없이 입력하세요."
     },
     "sync": {
       "offline": "오프라인",

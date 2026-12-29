@@ -1446,6 +1446,8 @@
       "connected": "متصل بوصفك {{user}} (Immich {{version}})",
       "keyInFile": "محفوظ في ملف لا يمكن قراءته إلا منك، لعدم توفر مخزن لبيانات الاعتماد في النظام.",
       "keyInStore": "محفوظ في مخزن بيانات الاعتماد في النظام.",
+      "photoProxies": "نسخ البروكسي للصور",
+      "photoProxiesDesc": "يفتح نسخًا صغيرة من صور RAW بدلًا من تنزيل الملفات الأصلية. ويظل التصدير ينزّل الملفات الأصلية ويستخدمها.",
       "save": "حفظ",
       "saved": "تم الحفظ.",
       "serverUrl": "عنوان الخادم",
@@ -1454,7 +1456,10 @@
       "title": "Immich",
       "working": "جارٍ العمل…",
       "tooltip": "تصفّح الصور على خادم Immich وعدّلها. تُنزَّل الملفات الأصلية عند فتحها. تُحفظ التعديلات في Immich، لتكون متطابقة على كل الأجهزة.",
-      "keyInFileTooltip": "في KDE، فعّل واجهة Secret Service من إعدادات KDE Wallet ثم احفظ مرة أخرى."
+      "keyInFileTooltip": "في KDE، فعّل واجهة Secret Service من إعدادات KDE Wallet ثم احفظ مرة أخرى.",
+      "previewServer": "عنوان خادم المعاينات",
+      "previewServerConnected": "متصل بخادم المعاينات",
+      "previewServerDesc": "عنوان خادم معاينات RapidRAW الذي يعمل بجانب Immich. أدخله بدون ‎/previews."
     },
     "sync": {
       "offline": "غير متصل",

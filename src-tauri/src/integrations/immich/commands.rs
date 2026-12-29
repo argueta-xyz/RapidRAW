@@ -69,6 +69,13 @@ pub async fn immich_test_connection(
 }
 
 #[tauri::command]
+pub async fn immich_test_preview_server(server_url: String, api_key: String) -> Result<(), String> {
+    ImmichClient::new(&server_url, &api_key)?
+        .check_preview_server()
+        .await
+}
+
+#[tauri::command]
 pub async fn immich_list_albums(app_handle: AppHandle) -> Result<Vec<Album>, String> {
     let session = session(&app_handle)?;
     let mut albums = session.client.albums().await?;

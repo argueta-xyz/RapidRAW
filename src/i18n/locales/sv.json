@@ -1246,6 +1246,8 @@
       "connected": "Ansluten som {{user}} (Immich {{version}})",
       "keyInFile": "Sparad i en fil som bara du kan läsa, eftersom ingen hanterare för inloggningsuppgifter är tillgänglig.",
       "keyInStore": "Sparad i systemets hanterare för inloggningsuppgifter.",
+      "photoProxies": "Fotoproxyfiler",
+      "photoProxiesDesc": "Öppnar små kopior av RAW-foton i stället för att ladda ner originalen. Export laddar fortfarande ner och använder originalen.",
       "save": "Spara",
       "saved": "Sparat.",
       "serverUrl": "Serveradress",
@@ -1254,7 +1256,10 @@
       "title": "Immich",
       "working": "Arbetar…",
       "tooltip": "Bläddra bland och redigera fotona på din Immich-server. Originalen hämtas när du öppnar dem. Redigeringar sparas i Immich, så de är likadana på alla datorer.",
-      "keyInFileTooltip": "I KDE kan du aktivera Secret Service-gränssnittet i inställningarna för KDE:s plånbok och spara igen."
+      "keyInFileTooltip": "I KDE kan du aktivera Secret Service-gränssnittet i inställningarna för KDE:s plånbok och spara igen.",
+      "previewServer": "Adress till förhandsvisningsservern",
+      "previewServerConnected": "Ansluten till förhandsvisningsservern",
+      "previewServerDesc": "Adressen till RapidRAW:s förhandsvisningsserver som körs bredvid Immich. Ange den utan /previews."
     },
     "sync": {
       "offline": "Frånkopplad",

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Check, FileLock, Lock, Wifi, WifiOff } from 'lucide-react';
 import Button from '../ui/Button';
 import Input from '../ui/Input';
+import Switch from '../ui/Switch';
 import Text from '../ui/Text';
 import SettingItem, { SettingsSection, TooltipLabel } from '../panel/settings/SettingItem';
 import { TextColors, TextVariants } from '../../types/typography';
@@ -13,6 +14,7 @@ import {
   ImmichConnectionInfo,
   setImmichApiKey,
   testImmichConnection,
+  testPreviewServer,
 } from '../../utils/immichApi';
 import { ImmichSettings as ImmichSettingsValues } from '../../types/settings';
 import { useImmichStore } from '../../store/useImmichStore';
@@ -22,6 +24,7 @@ type Status =
   | { kind: 'idle' }
   | { kind: 'busy' }
   | { kind: 'connected'; info: ImmichConnectionInfo }
+  | { kind: 'previewServerConnected' }
   | { kind: 'saved' }
   | { kind: 'error'; message: string };
 
@@ -33,7 +36,9 @@ export default function ImmichSettings() {
   const [keyInfo, setKeyInfo] = useState<ImmichApiKeyInfo | null>(null);
   const [serverUrl, setServerUrl] = useState('');
   const [apiKey, setApiKey] = useState('');
+  const [previewServerUrl, setPreviewServerUrl] = useState(appSettings?.immich?.previewServerUrl ?? '');
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
+  const [previewStatus, setPreviewStatus] = useState<Status>({ kind: 'idle' });
 
   const saved: ImmichSettingsValues = { ...DEFAULT_IMMICH_SETTINGS, ...appSettings?.immich };
 
@@ -82,7 +87,26 @@ export default function ImmichSettings() {
     }
   };
 
+  const checkPreviewServer = async (save: boolean) => {
+    setPreviewStatus({ kind: 'busy' });
+    try {
+      await testPreviewServer(previewServerUrl, apiKey);
+      const current = useSettingsStore.getState().appSettings;
+      if (save && current) {
+        await handleSettingsChange({
+          ...current,
+          immich: { ...DEFAULT_IMMICH_SETTINGS, ...current.immich, previewServerUrl: previewServerUrl.trim() },
+        });
+      }
+      setPreviewStatus({ kind: save ? 'saved' : 'previewServerConnected' });
+    } catch (err) {
+      setPreviewStatus({ kind: 'error', message: String(err) });
+    }
+  };
+
   const isBusy = status.kind === 'busy';
+  const isPreviewBusy = previewStatus.kind === 'busy';
+  const hasPreviewCredentials = !!previewServerUrl.trim() && !!apiKey.trim();
   const hasCredentials = !!serverUrl.trim() && !!apiKey.trim();
   const connectionChanged = serverUrl.trim() !== saved.serverUrl || apiKey.trim() !== keyInfo.apiKey;
 
@@ -136,6 +160,54 @@ export default function ImmichSettings() {
           </div>
           <StatusLine status={status} />
         </div>
+
+        <SettingItem label={t('immich.settings.photoProxies')} description={t('immich.settings.photoProxiesDesc')}>
+          <Switch
+            label={t('immich.settings.photoProxies')}
+            checked={saved.photoProxies}
+            onChange={(photoProxies) => handleSettingsChange({ ...appSettings, immich: { ...saved, photoProxies } })}
+          />
+        </SettingItem>
+
+        {saved.photoProxies && (
+          <>
+            <SettingItem
+              label={t('immich.settings.previewServer')}
+              description={t('immich.settings.previewServerDesc')}
+            >
+              <Input
+                value={previewServerUrl}
+                placeholder="https://previews.example.com"
+                onChange={(e) => {
+                  setPreviewServerUrl(e.target.value);
+                  setPreviewStatus({ kind: 'idle' });
+                }}
+                bgClassName="bg-bg-primary"
+              />
+            </SettingItem>
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <Button
+                  className="min-w-32"
+                  onClick={() => checkPreviewServer(false)}
+                  disabled={isPreviewBusy || !hasPreviewCredentials}
+                >
+                  {isPreviewBusy ? t('immich.settings.working') : t('immich.settings.test')}
+                </Button>
+                <Button
+                  className="min-w-32"
+                  onClick={() => checkPreviewServer(true)}
+                  disabled={
+                    isPreviewBusy || !hasPreviewCredentials || previewServerUrl.trim() === saved.previewServerUrl
+                  }
+                >
+                  {t('immich.settings.save')}
+                </Button>
+              </div>
+              <StatusLine status={previewStatus} />
+            </div>
+          </>
+        )}
       </div>
     </SettingsSection>
   );
@@ -149,13 +221,17 @@ function StatusLine({ status }: { status: Status }) {
   const message =
     status.kind === 'connected'
       ? t('immich.settings.connected', { user: status.info.userName, version: status.info.version })
-      : status.kind === 'saved'
-        ? t('immich.settings.saved')
-        : status.message;
+      : status.kind === 'previewServerConnected'
+        ? t('immich.settings.previewServerConnected')
+        : status.kind === 'saved'
+          ? t('immich.settings.saved')
+          : status.message;
 
   return (
     <Text color={success ? TextColors.success : TextColors.error} className="mt-2 flex items-center gap-2 break-all">
-      {status.kind === 'connected' && <Wifi size={16} className="shrink-0" />}
+      {(status.kind === 'connected' || status.kind === 'previewServerConnected') && (
+        <Wifi size={16} className="shrink-0" />
+      )}
       {status.kind === 'saved' && <Check size={16} className="shrink-0" />}
       {status.kind === 'error' && <WifiOff size={16} className="shrink-0" />}
       {message}

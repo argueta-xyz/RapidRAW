@@ -9,6 +9,9 @@ use std::sync::{Arc, Mutex, PoisonError};
 use std::time::{Duration, Instant};
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 
+use super::preview_server::STATUS;
+use crate::decode::photo_proxy;
+
 fn with_cause(error: &dyn std::error::Error) -> String {
     let mut text = error.to_string();
     let mut source = error.source();
@@ -395,6 +398,32 @@ impl ImmichClient {
         let request = || self.original_request(asset_id);
         self.download(request, "original download", target, progress)
             .await
+    }
+
+    pub async fn check_preview_server(&self) -> Result<(), String> {
+        let response = self
+            .http
+            .get(format!("{}/previews/{STATUS}", self.base))
+            .header("x-api-key", &self.api_key)
+            .send()
+            .await
+            .map_err(|e| format!("The preview server is not reachable: {}", with_cause(&e)))?;
+        let status = response.status();
+        let answer = response.text().await.map_err(|e| with_cause(&e))?;
+        if status.is_success() && answer == photo_proxy::VERSION {
+            return Ok(());
+        }
+        if status.is_success() || status == StatusCode::NOT_FOUND {
+            return Err(
+                "No preview server for this version of RapidRAW was found at this address."
+                    .to_string(),
+            );
+        }
+        let detail: String = answer.chars().take(300).collect();
+        Err(format!(
+            "The preview server is not working (HTTP {}): {detail}",
+            status.as_u16()
+        ))
     }
 
     pub async fn download_proxy(

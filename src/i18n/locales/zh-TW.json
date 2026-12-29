@@ -1246,6 +1246,8 @@
       "connected": "已以 {{user}} 身分連線 (Immich {{version}})",
       "keyInFile": "由於沒有可用的認證資訊儲存區，已儲存在只有你能讀取的檔案中。",
       "keyInStore": "已儲存在系統的認證資訊儲存區。",
+      "photoProxies": "照片代理",
+      "photoProxiesDesc": "開啟 RAW 照片的小型副本，而不下載原始檔案。匯出時仍會下載並使用原始檔案。",
       "save": "儲存",
       "saved": "已儲存。",
       "serverUrl": "伺服器位址",
@@ -1254,7 +1256,10 @@
       "title": "Immich",
       "working": "處理中…",
       "tooltip": "瀏覽並編輯 Immich 伺服器上的照片。原始檔會在開啟時下載。編輯內容儲存在 Immich 中，因此在每台電腦上都一致。",
-      "keyInFileTooltip": "在 KDE 中，請在 KDE 錢包設定裡啟用 Secret Service 介面，然後重新儲存。"
+      "keyInFileTooltip": "在 KDE 中，請在 KDE 錢包設定裡啟用 Secret Service 介面，然後重新儲存。",
+      "previewServer": "預覽伺服器位址",
+      "previewServerConnected": "已連線到預覽伺服器",
+      "previewServerDesc": "與 Immich 一同執行的 RapidRAW 預覽伺服器的位址。輸入時請勿包含 /previews。"
     },
     "sync": {
       "offline": "離線",
