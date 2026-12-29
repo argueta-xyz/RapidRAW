@@ -159,7 +159,7 @@ pub struct ImmichClient {
     base: String,
     api_key: String,
     http: Client,
-    uploads: Client,
+    patient: Client,
 }
 
 impl ImmichClient {
@@ -173,12 +173,12 @@ impl ImmichClient {
             .read_timeout(READ_TIMEOUT)
             .build()
             .map_err(|e| e.to_string())?;
-        let uploads = builder().build().map_err(|e| e.to_string())?;
+        let patient = builder().build().map_err(|e| e.to_string())?;
         Ok(Self {
             base,
             api_key: api_key.trim().to_string(),
             http,
-            uploads,
+            patient,
         })
     }
 
@@ -363,10 +363,12 @@ impl ImmichClient {
             .ok_or_else(|| "Immich did not confirm the saved edits".to_string())
     }
 
-    fn original_request(&self, asset_id: &str, from: u64) -> RequestBuilder {
-        let request = self
-            .request(Method::GET, &format!("/assets/{asset_id}/original"))
-            .header(ACCEPT_ENCODING, "identity");
+    fn original_request(&self, asset_id: &str) -> RequestBuilder {
+        self.request(Method::GET, &format!("/assets/{asset_id}/original"))
+            .header(ACCEPT_ENCODING, "identity")
+    }
+
+    fn resumed(request: RequestBuilder, from: u64) -> RequestBuilder {
         if from > 0 {
             request.header(RANGE, format!("bytes={from}-"))
         } else {
@@ -378,24 +380,34 @@ impl ImmichClient {
         &self,
         asset_id: &str,
         target: &Path,
+        progress: impl FnMut(u64, Option<u64>),
+    ) -> Result<(), String> {
+        let request = || self.original_request(asset_id);
+        self.download(request, "original download", target, progress)
+            .await
+    }
+
+    async fn download(
+        &self,
+        request: impl Fn() -> RequestBuilder,
+        what: &str,
+        target: &Path,
         mut progress: impl FnMut(u64, Option<u64>),
     ) -> Result<(), String> {
-        const WHAT: &str = "original download";
         let from = tokio::fs::metadata(target)
             .await
             .map_or(0, |meta| meta.len());
-        let first = self
-            .original_request(asset_id, from)
+        let first = Self::resumed(request(), from)
             .send()
             .await
-            .map_err(|e| format!("Immich is not reachable ({WHAT}): {}", with_cause(&e)))?;
+            .map_err(|e| format!("Immich is not reachable ({what}): {}", with_cause(&e)))?;
         let resumes =
             first.status() != StatusCode::PARTIAL_CONTENT || range_start(&first) == Some(from);
         let mut response =
             if from > 0 && (first.status() == StatusCode::RANGE_NOT_SATISFIABLE || !resumes) {
-                self.send(self.original_request(asset_id, 0), WHAT).await?
+                self.send(request(), what).await?
             } else {
-                Self::accepted(first, WHAT).await?
+                Self::accepted(first, what).await?
             };
         let start = match response.status() {
             StatusCode::PARTIAL_CONTENT => range_start(&response)
@@ -487,7 +499,7 @@ impl ImmichClient {
             .text("filename", file_name)
             .part("assetData", part);
         let upload = self.json(
-            self.request_on(&self.uploads, Method::POST, "/assets")
+            self.request_on(&self.patient, Method::POST, "/assets")
                 .multipart(form),
             "upload",
         );
