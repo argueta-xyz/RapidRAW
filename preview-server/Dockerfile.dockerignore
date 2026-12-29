@@ -1,0 +1,9 @@
+.git
+.claude
+node_modules
+dist
+src-tauri/target
+src-tauri/resources/ffmpeg
+src-tauri/resources/*.so
+src-tauri/resources/*.dylib
+src-tauri/resources/*.dll
