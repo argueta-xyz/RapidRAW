@@ -3,6 +3,7 @@ pub mod commands;
 mod config;
 mod files;
 mod media;
+pub mod preview_server;
 mod registry;
 mod resolve;
 mod secrets;

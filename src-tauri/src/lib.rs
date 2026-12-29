@@ -128,6 +128,13 @@ pub fn run() {
         .build_global();
 
     let args: Vec<String> = std::env::args().skip(1).collect();
+    if args.first().is_some_and(|arg| arg == "preview-server") {
+        if let Err(error) = integrations::immich::preview_server::run() {
+            eprintln!("{error}");
+            std::process::exit(1);
+        }
+        return;
+    }
     let launch_req = resolve_gui_launch_paths(
         parse_launch_args(&args),
         &std::env::current_dir().unwrap_or_default(),
