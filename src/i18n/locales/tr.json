@@ -402,6 +402,7 @@
       "deleteSelected": "Yalnızca Seçileni Sil",
       "denoise_one": "Gürültü Gider",
       "denoise_other": "Gürültü Gider",
+      "downloadPhotoProxy": "Vekili İndir",
       "duplicateImage": "Görüntüyü Çoğalt",
       "duplicateProject": "Projeyi Çoğalt",
       "enable": "Etkinleştir",
@@ -429,6 +430,7 @@
       "videoProject": "Video Projesi",
       "virtualCopy": "Sanal Kopya",
       "addToNamedProject": "{{name}} Öğesine Ekle",
+      "downloadOriginal": "Orijinali İndir",
       "renameFile_one": "Yeniden Adlandır",
       "renameFile_other": "{{count}} Dosyayı Yeniden Adlandır"
     },
@@ -1495,6 +1497,7 @@
       "expandFolder": "Klasörü Genişlet",
       "imagesCount_one": "1 görüntü",
       "imagesCount_other": "{{count}} görüntü",
+      "immichPhotoProxy": "Immich'te saklanıyor — vekil indirildi",
       "immichPlaceholder": "Immich'te saklanıyor — indirilmedi",
       "rejected": "Reddedilen",
       "tooltipVirtualCopy": "Sanal Kopya"

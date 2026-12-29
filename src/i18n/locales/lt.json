@@ -424,6 +424,7 @@
       "denoise_few": "Triukšmo slopinimas",
       "denoise_many": "Triukšmo slopinimas",
       "denoise_other": "Triukšmo slopinimas",
+      "downloadPhotoProxy": "Atsisiųsti tarpinę kopiją",
       "duplicateImage": "Dubliuoti nuotrauką",
       "duplicateProject": "Dubliuoti projektą",
       "enable": "Įjungti",
@@ -467,6 +468,7 @@
       "videoProject": "Vaizdo projektas",
       "virtualCopy": "Virtuali kopija",
       "addToNamedProject": "Pridėti į {{name}}",
+      "downloadOriginal": "Atsisiųsti originalą",
       "renameFile_one": "Pervadinti {{count}} failą",
       "renameFile_few": "Pervadinti {{count}} failus",
       "renameFile_many": "Pervadinti {{count}} failų",
@@ -1601,6 +1603,7 @@
       "imagesCount_few": "{{count}} nuotraukos",
       "imagesCount_many": "{{count}} nuotraukų",
       "imagesCount_other": "{{count}} nuotraukų",
+      "immichPhotoProxy": "Saugoma „Immich“ — tarpinė kopija atsisiųsta",
       "immichPlaceholder": "Saugoma Immich — neatsisiųsta",
       "rejected": "Atmesta",
       "tooltipVirtualCopy": "Virtuali kopija"

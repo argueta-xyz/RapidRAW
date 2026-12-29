@@ -402,6 +402,7 @@
       "deleteSelected": "Radera endast markerade",
       "denoise_one": "Reducera brus",
       "denoise_other": "Reducera brus",
+      "downloadPhotoProxy": "Ladda ner proxy",
       "duplicateImage": "Duplicera bild",
       "duplicateProject": "Duplicera projekt",
       "enable": "Aktivera",
@@ -429,6 +430,7 @@
       "videoProject": "Videoprojekt",
       "virtualCopy": "Virtuell kopia",
       "addToNamedProject": "Lägg till i {{name}}",
+      "downloadOriginal": "Ladda ner original",
       "renameFile_one": "Byt namn",
       "renameFile_other": "Byt namn på {{count}} filer"
     },
@@ -1495,6 +1497,7 @@
       "expandFolder": "Fäll ut mapp",
       "imagesCount_one": "1 bild",
       "imagesCount_other": "{{count}} bilder",
+      "immichPhotoProxy": "Lagrad i Immich — proxy nedladdad",
       "immichPlaceholder": "Lagrad i Immich – inte hämtad",
       "rejected": "Bortvald",
       "tooltipVirtualCopy": "Virtuell kopia"

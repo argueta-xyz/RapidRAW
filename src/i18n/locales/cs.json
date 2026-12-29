@@ -424,6 +424,7 @@
       "denoise_few": "Odšumit",
       "denoise_many": "Odšumit",
       "denoise_other": "Odšumit",
+      "downloadPhotoProxy": "Stáhnout proxy",
       "duplicateImage": "Duplikovat snímek",
       "duplicateProject": "Duplikovat projekt",
       "enable": "Zapnout",
@@ -467,6 +468,7 @@
       "videoProject": "Video projekt",
       "virtualCopy": "Virtuální kopie",
       "addToNamedProject": "Přidat do {{name}}",
+      "downloadOriginal": "Stáhnout originál",
       "renameFile_one": "Přejmenovat",
       "renameFile_few": "Přejmenovat {{count}} soubory",
       "renameFile_many": "Přejmenovat {{count}} souboru",
@@ -1601,6 +1603,7 @@
       "imagesCount_few": "{{count}} snímky",
       "imagesCount_many": "{{count}} snímku",
       "imagesCount_other": "{{count}} snímků",
+      "immichPhotoProxy": "Uloženo v Immich — proxy stažena",
       "immichPlaceholder": "Uloženo v Immichi — nestaženo",
       "rejected": "Odmítnuté",
       "tooltipVirtualCopy": "Virtuální kopie"

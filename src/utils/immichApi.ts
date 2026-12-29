@@ -28,6 +28,7 @@ const ImmichInvokes = {
   MediaRefs: 'immich_media_refs',
   LinkMedia: 'immich_link_media',
   CancelDownload: 'immich_cancel_download',
+  DownloadOriginal: 'immich_download_original',
   DownloadProxies: 'immich_download_proxies',
   CancelProxies: 'immich_cancel_proxies',
 } as const;
@@ -160,6 +161,8 @@ export const cancelImmichDownload = (path: string) => invoke<void>(ImmichInvokes
 
 export const usesPhotoProxies = (settings: ImmichSettings | undefined) =>
   !!settings?.photoProxies && !!settings.previewServerUrl.trim();
+
+export const downloadImmichOriginal = (path: string) => invoke<void>(ImmichInvokes.DownloadOriginal, { path });
 
 export const downloadPhotoProxies = async (images: string[] | Promise<string[]>, detail: string | null = null) => {
   const { startJob, updateJob } = useProcessStore.getState();

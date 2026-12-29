@@ -7,8 +7,11 @@ import {
   Folder,
   FolderOpen,
   Star as StarIcon,
+  CloudCheck,
   CloudOff,
+  Download,
   Unplug,
+  LucideIcon,
 } from 'lucide-react';
 import clsx from 'clsx';
 import { useTranslation } from 'react-i18next';
@@ -24,7 +27,14 @@ import { useProcessStore } from '../../../store/useProcessStore';
 import { useSettingsStore } from '../../../store/useSettingsStore';
 import { useLibraryStore } from '../../../store/useLibraryStore';
 import { libraryName } from '../../../store/videoIntegration';
-import { isImmichAlbumId } from '../../../utils/immichApi';
+import {
+  downloadImmichOriginal,
+  downloadPhotoProxies,
+  isImmichAlbumId,
+  isImmichPath,
+  usesPhotoProxies,
+} from '../../../utils/immichApi';
+import { useContextMenu } from '../../../context/ContextMenuContext';
 import { photoItems, videoFactItems } from '../editor/ExifIcons';
 import { useCtrlClickMenuGuard } from '../../../hooks/useCtrlClickMenuGuard';
 import { VideoBadge, VideoSkim } from './VideoOverlays';
@@ -66,6 +76,59 @@ interface ImageLayer {
   opacity: number;
 }
 
+const UnavailableBadge = ({
+  icon: Icon,
+  tooltip,
+  path,
+  isRaw,
+  hasPhotoProxy,
+  canDownload,
+}: {
+  icon: LucideIcon;
+  tooltip: string;
+  path: string;
+  isRaw: boolean;
+  hasPhotoProxy?: boolean;
+  canDownload: boolean;
+}) => {
+  const { t } = useTranslation();
+  const { showMenuAt } = useContextMenu();
+  const openMenu = (event: React.MouseEvent) => {
+    event.stopPropagation();
+    showMenuAt(event.currentTarget.getBoundingClientRect(), [
+      ...(isRaw && usesPhotoProxies(useSettingsStore.getState().appSettings?.immich)
+        ? [
+            {
+              label: t('contextMenus.thumbnail.downloadPhotoProxy'),
+              icon: Download,
+              disabled: hasPhotoProxy,
+              onClick: () => void downloadPhotoProxies([path]),
+            },
+          ]
+        : []),
+      {
+        label: t('contextMenus.thumbnail.downloadOriginal'),
+        icon: Download,
+        onClick: () => void downloadImmichOriginal(path).catch(console.error),
+      },
+    ]);
+  };
+
+  return (
+    <div
+      className={clsx(
+        'rounded-full h-5 w-5 flex items-center justify-center bg-black/40 shadow-md',
+        canDownload && 'pointer-events-auto cursor-pointer transition-colors hover:bg-black/70',
+      )}
+      data-tooltip={tooltip}
+      onClick={canDownload ? openMenu : undefined}
+      onDoubleClick={canDownload ? (event) => event.stopPropagation() : undefined}
+    >
+      <Icon size={12} className="text-white" />
+    </div>
+  );
+};
+
 const ThumbnailComponent = ({
   isActive,
   isSelected,
@@ -82,6 +145,8 @@ const ThumbnailComponent = ({
   aspectRatio: thumbnailAspectRatio,
   isEdited,
   isCloudPlaceholder,
+  hasPhotoProxy,
+  isRaw,
   isOffline,
   isVideo,
   isVideoProject,
@@ -108,11 +173,15 @@ const ThumbnailComponent = ({
   const isAiPending = useProcessStore((s) => !!s.aiPendingPaths[path]);
   const isAiPaused = useProcessStore((s) => s.aiJobs.paused);
   const cloudTooltip = useLibraryStore((s) =>
-    isImmichAlbumId(s.activeAlbumId) ? 'library.items.immichPlaceholder' : 'library.items.cloudPlaceholder',
+    hasPhotoProxy
+      ? 'library.items.immichPhotoProxy'
+      : isImmichAlbumId(s.activeAlbumId)
+        ? 'library.items.immichPlaceholder'
+        : 'library.items.cloudPlaceholder',
   );
   const isUnavailable = isCloudPlaceholder || isOffline;
   const unavailableTooltip = t(isOffline ? 'library.navigator.views.offline' : cloudTooltip);
-  const UnavailableIcon = isOffline ? Unplug : CloudOff;
+  const UnavailableIcon = isOffline ? Unplug : hasPhotoProxy ? CloudCheck : CloudOff;
   const exifOverlay = useSettingsStore((s) => s.appSettings?.exifOverlay || ExifOverlay.Off);
   const displayEditIcon = useSettingsStore((s) => s.appSettings?.displayEditIcon ?? true);
   const paintCursor = usePaintCursor();
@@ -317,12 +386,14 @@ const ThumbnailComponent = ({
             )}
             {hasImage && (isVideo || isVideoProject) && <VideoBadge project={isVideoProject} duration={duration} />}
             {hasImage && isUnavailable && (
-              <div
-                className="rounded-full h-5 w-5 flex items-center justify-center bg-black/40 shadow-md"
-                data-tooltip={unavailableTooltip}
-              >
-                <UnavailableIcon size={12} className="text-white" />
-              </div>
+              <UnavailableBadge
+                icon={UnavailableIcon}
+                tooltip={unavailableTooltip}
+                path={path}
+                isRaw={isRaw}
+                hasPhotoProxy={hasPhotoProxy}
+                canDownload={isCloudPlaceholder && isImmichPath(path)}
+              />
             )}
           </div>
         )}
@@ -491,6 +562,7 @@ const ListItemComponent = ({
   aspectRatio: thumbnailAspectRatio,
   columnWidths,
   isCloudPlaceholder,
+  hasPhotoProxy,
   isOffline,
   isPrevSelected,
   isNextSelected,
@@ -512,11 +584,15 @@ const ListItemComponent = ({
   };
   const ctrlClickMenuGuard = useCtrlClickMenuGuard(handleClick);
   const cloudTooltip = useLibraryStore((s) =>
-    isImmichAlbumId(s.activeAlbumId) ? 'library.items.immichPlaceholder' : 'library.items.cloudPlaceholder',
+    hasPhotoProxy
+      ? 'library.items.immichPhotoProxy'
+      : isImmichAlbumId(s.activeAlbumId)
+        ? 'library.items.immichPlaceholder'
+        : 'library.items.cloudPlaceholder',
   );
   const isUnavailable = isCloudPlaceholder || isOffline;
   const unavailableTooltip = t(isOffline ? 'library.navigator.views.offline' : cloudTooltip);
-  const UnavailableIcon = isOffline ? Unplug : CloudOff;
+  const UnavailableIcon = isOffline ? Unplug : hasPhotoProxy ? CloudCheck : CloudOff;
   const exifOverlay = useSettingsStore((s) => s.appSettings?.exifOverlay || ExifOverlay.Off);
   const paintCursor = usePaintCursor();
 
@@ -993,6 +1069,7 @@ export const Row = ({
                 modified={imageFile.modified}
                 columnWidths={columnWidths}
                 isCloudPlaceholder={imageFile.is_cloud_placeholder}
+                hasPhotoProxy={imageFile.has_photo_proxy}
                 isOffline={imageFile.is_offline}
                 isPrevSelected={isPrevSelected}
                 isNextSelected={isNextSelected}
@@ -1013,6 +1090,8 @@ export const Row = ({
                 isEdited={imageFile.is_edited}
                 aspectRatio={thumbnailAspectRatio}
                 isCloudPlaceholder={imageFile.is_cloud_placeholder}
+                hasPhotoProxy={imageFile.has_photo_proxy}
+                isRaw={imageFile.is_raw}
                 isOffline={imageFile.is_offline}
                 isVideo={imageFile.is_video}
                 isVideoProject={imageFile.is_video_project}

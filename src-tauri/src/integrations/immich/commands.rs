@@ -27,6 +27,12 @@ pub fn immich_cancel_download(path: String) {
 }
 
 #[tauri::command]
+pub async fn immich_download_original(path: String, app_handle: AppHandle) -> Result<(), String> {
+    let (source, _) = crate::library::sidecars::parse_virtual_path(&path);
+    files::ensure_local(&app_handle, &source).await
+}
+
+#[tauri::command]
 pub async fn immich_download_proxies(
     job_id: String,
     paths: Vec<String>,
@@ -180,7 +186,9 @@ pub async fn immich_get_images(
             local_paths.extend(virtual_copies(&item.path));
             local_paths.push(path);
         } else {
-            placeholders.push(placeholder_file(&path, item.file_modified_at.as_deref()));
+            let mut placeholder = placeholder_file(&path, item.file_modified_at.as_deref());
+            placeholder.has_photo_proxy = crate::decode::photo_proxy::of(&item.path).is_some();
+            placeholders.push(placeholder);
         }
         registry::insert(item.path, item.image);
     }

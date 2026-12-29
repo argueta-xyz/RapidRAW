@@ -413,6 +413,7 @@
       "denoise_one": "Reduir soroll",
       "denoise_many": "Reduir soroll",
       "denoise_other": "Reduir soroll",
+      "downloadPhotoProxy": "Baixa l'intermediari",
       "duplicateImage": "Duplicar imatge",
       "duplicateProject": "Duplicar projecte",
       "enable": "Activar",
@@ -448,6 +449,7 @@
       "videoProject": "Projecte de vídeo",
       "virtualCopy": "Còpia virtual",
       "addToNamedProject": "Afegir a {{name}}",
+      "downloadOriginal": "Baixa l'original",
       "renameFile_one": "Reanomenar",
       "renameFile_many": "Reanomenar {{count}} fitxers",
       "renameFile_other": "Reanomenar {{count}} fitxers"
@@ -1548,6 +1550,7 @@
       "imagesCount_one": "1 imatge",
       "imagesCount_many": "{{count}} imatges",
       "imagesCount_other": "{{count}} imatges",
+      "immichPhotoProxy": "Desada a Immich — intermediari baixat",
       "immichPlaceholder": "Emmagatzemat a Immich — no baixat",
       "rejected": "Rebutjada",
       "tooltipVirtualCopy": "Còpia virtual"

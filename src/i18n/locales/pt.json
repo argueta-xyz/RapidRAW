@@ -413,6 +413,7 @@
       "denoise_one": "Reduzir Ruído",
       "denoise_many": "Reduzir Ruído",
       "denoise_other": "Reduzir Ruído",
+      "downloadPhotoProxy": "Baixar proxy",
       "duplicateImage": "Duplicar Imagem",
       "duplicateProject": "Duplicar Projeto",
       "enable": "Ativar",
@@ -448,6 +449,7 @@
       "videoProject": "Projeto de vídeo",
       "virtualCopy": "Cópia Virtual",
       "addToNamedProject": "Adicionar a {{name}}",
+      "downloadOriginal": "Baixar original",
       "renameFile_one": "Renomear",
       "renameFile_many": "Renomear {{count}} arquivos",
       "renameFile_other": "Renomear {{count}} arquivos"
@@ -1548,6 +1550,7 @@
       "imagesCount_one": "1 imagem",
       "imagesCount_many": "{{count}} imagens",
       "imagesCount_other": "{{count}} imagens",
+      "immichPhotoProxy": "Armazenada no Immich — proxy baixado",
       "immichPlaceholder": "Armazenado no Immich — não baixado",
       "rejected": "Rejeitada",
       "tooltipVirtualCopy": "Cópia Virtual"

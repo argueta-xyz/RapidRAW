@@ -192,6 +192,8 @@ pub struct ImageFile {
     is_virtual_copy: bool,
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     is_cloud_placeholder: bool,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub has_photo_proxy: bool,
     is_raw: bool,
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     is_video: bool,
@@ -227,6 +229,7 @@ impl ImageFile {
             is_video_project,
             group_id: None,
             needs_ai: false,
+            has_photo_proxy: false,
             is_offline: false,
         }
     }
@@ -263,6 +266,7 @@ fn image_file(
         is_video_project: false,
         group_id: None,
         needs_ai: !row.pending && needs_ai(facts, source_path),
+        has_photo_proxy: false,
         is_offline: false,
     }
 }
@@ -1283,6 +1287,7 @@ fn stored_image(
         );
     }
     ImageFile {
+        has_photo_proxy: false,
         is_offline: offline,
         ..image_file(
             source,

@@ -402,6 +402,7 @@
       "deleteSelected": "Alleen geselecteerde verwijderen",
       "denoise_one": "Ruis verwijderen",
       "denoise_other": "Ruis verwijderen",
+      "downloadPhotoProxy": "Proxy downloaden",
       "duplicateImage": "Afbeelding dupliceren",
       "duplicateProject": "Project dupliceren",
       "enable": "Inschakelen",
@@ -429,6 +430,7 @@
       "videoProject": "Videoproject",
       "virtualCopy": "Virtuele kopie",
       "addToNamedProject": "Toevoegen aan {{name}}",
+      "downloadOriginal": "Origineel downloaden",
       "renameFile_one": "Hernoemen",
       "renameFile_other": "{{count}} bestanden hernoemen"
     },
@@ -1495,6 +1497,7 @@
       "expandFolder": "Map uitklappen",
       "imagesCount_one": "1 afbeelding",
       "imagesCount_other": "{{count}} afbeeldingen",
+      "immichPhotoProxy": "Opgeslagen in Immich — proxy gedownload",
       "immichPlaceholder": "Opgeslagen in Immich — niet gedownload",
       "rejected": "Afgewezen",
       "tooltipVirtualCopy": "Virtuele kopie"

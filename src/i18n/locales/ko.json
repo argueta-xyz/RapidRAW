@@ -402,6 +402,7 @@
       "deleteSelected": "선택 항목만 삭제",
       "denoise_one": "노이즈 제거",
       "denoise_other": "노이즈 제거",
+      "downloadPhotoProxy": "프록시 다운로드",
       "duplicateImage": "이미지 복제",
       "duplicateProject": "프로젝트 복제",
       "enable": "사용",
@@ -429,6 +430,7 @@
       "videoProject": "동영상 프로젝트",
       "virtualCopy": "가상 복사본",
       "addToNamedProject": "{{name}}에 추가",
+      "downloadOriginal": "원본 다운로드",
       "renameFile_one": "이름 변경",
       "renameFile_other": "파일 {{count}}개 이름 변경"
     },
@@ -1495,6 +1497,7 @@
       "expandFolder": "폴더 펼치기",
       "imagesCount_one": "이미지 1개",
       "imagesCount_other": "이미지 {{count}}개",
+      "immichPhotoProxy": "Immich에 저장됨 — 프록시 다운로드됨",
       "immichPlaceholder": "Immich에 저장됨 — 다운로드되지 않음",
       "rejected": "거부됨",
       "tooltipVirtualCopy": "가상 복사본"

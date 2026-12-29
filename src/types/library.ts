@@ -87,6 +87,7 @@ export interface ImageFile {
   exif?: { [key: string]: string } | null;
   is_virtual_copy?: boolean;
   is_cloud_placeholder?: boolean;
+  has_photo_proxy?: boolean;
   is_raw: boolean;
   is_video?: boolean;
   is_video_project?: boolean;

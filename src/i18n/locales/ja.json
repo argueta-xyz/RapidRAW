@@ -402,6 +402,7 @@
       "deleteSelected": "選択したもののみ削除",
       "denoise_one": "ノイズ低減",
       "denoise_other": "ノイズ低減",
+      "downloadPhotoProxy": "プロキシをダウンロード",
       "duplicateImage": "画像を複製",
       "duplicateProject": "プロジェクトを複製",
       "enable": "有効にする",
@@ -429,6 +430,7 @@
       "videoProject": "動画プロジェクト",
       "virtualCopy": "仮想コピー",
       "addToNamedProject": "{{name}} に追加",
+      "downloadOriginal": "元のファイルをダウンロード",
       "renameFile_one": "名前を変更",
       "renameFile_other": "{{count}} 件のファイル名を変更"
     },
@@ -1495,6 +1497,7 @@
       "expandFolder": "フォルダを展開",
       "imagesCount_one": "1 枚の画像",
       "imagesCount_other": "{{count}} 枚の画像",
+      "immichPhotoProxy": "Immich に保存 — プロキシはダウンロード済み",
       "immichPlaceholder": "Immichに保存されています — 未ダウンロード",
       "rejected": "除外",
       "tooltipVirtualCopy": "仮想コピー"

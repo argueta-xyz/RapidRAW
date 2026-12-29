@@ -402,6 +402,7 @@
       "deleteSelected": "Nur Ausgewählte löschen",
       "denoise_one": "Entrauschen",
       "denoise_other": "Entrauschen",
+      "downloadPhotoProxy": "Proxy herunterladen",
       "duplicateImage": "Bild duplizieren",
       "duplicateProject": "Projekt duplizieren",
       "enable": "Aktivieren",
@@ -429,6 +430,7 @@
       "videoProject": "Videoprojekt",
       "virtualCopy": "Virtuelle Kopie",
       "addToNamedProject": "Zu {{name}} hinzufügen",
+      "downloadOriginal": "Original herunterladen",
       "renameFile_one": "Umbenennen",
       "renameFile_other": "{{count}} Dateien umbenennen"
     },
@@ -1495,6 +1497,7 @@
       "expandFolder": "Ordner aufklappen",
       "imagesCount_one": "1 Bild",
       "imagesCount_other": "{{count}} Bilder",
+      "immichPhotoProxy": "In Immich gespeichert — Proxy heruntergeladen",
       "immichPlaceholder": "In Immich gespeichert — nicht heruntergeladen",
       "rejected": "Abgelehnt",
       "tooltipVirtualCopy": "Virtuelle Kopie"

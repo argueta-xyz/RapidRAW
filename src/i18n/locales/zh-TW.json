@@ -402,6 +402,7 @@
       "deleteSelected": "僅刪除選中項",
       "denoise_one": "降噪",
       "denoise_other": "降噪",
+      "downloadPhotoProxy": "下載代理",
       "duplicateImage": "建立影像副本",
       "duplicateProject": "建立專案副本",
       "enable": "啟用",
@@ -429,6 +430,7 @@
       "videoProject": "影片專案",
       "virtualCopy": "虛擬副本",
       "addToNamedProject": "新增至 {{name}}",
+      "downloadOriginal": "下載原始檔案",
       "renameFile_one": "重新命名",
       "renameFile_other": "重新命名 {{count}} 個檔案"
     },
@@ -1495,6 +1497,7 @@
       "expandFolder": "展開資料夾",
       "imagesCount_one": "1 張影像",
       "imagesCount_other": "{{count}} 張影像",
+      "immichPhotoProxy": "儲存在 Immich 中 — 已下載代理",
       "immichPlaceholder": "儲存在 Immich 中 — 未下載",
       "rejected": "已拒絕",
       "tooltipVirtualCopy": "虛擬副本"

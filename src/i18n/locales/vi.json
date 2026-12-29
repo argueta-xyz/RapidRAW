@@ -402,6 +402,7 @@
       "deleteSelected": "Chỉ xoá ảnh đã chọn",
       "denoise_one": "Khử nhiễu",
       "denoise_other": "Khử nhiễu",
+      "downloadPhotoProxy": "Tải bản xem nhẹ",
       "duplicateImage": "Nhân đôi ảnh",
       "duplicateProject": "Nhân đôi dự án",
       "enable": "Bật",
@@ -429,6 +430,7 @@
       "videoProject": "Dự án video",
       "virtualCopy": "Bản sao ảo",
       "addToNamedProject": "Thêm vào {{name}}",
+      "downloadOriginal": "Tải bản gốc",
       "renameFile_one": "Đổi tên",
       "renameFile_other": "Đổi tên {{count}} tệp"
     },
@@ -1495,6 +1497,7 @@
       "expandFolder": "Mở rộng thư mục",
       "imagesCount_one": "1 ảnh",
       "imagesCount_other": "{{count}} ảnh",
+      "immichPhotoProxy": "Lưu trong Immich — đã tải bản xem nhẹ",
       "immichPlaceholder": "Lưu trên Immich, chưa tải về",
       "rejected": "Đã loại",
       "tooltipVirtualCopy": "Bản sao ảo"

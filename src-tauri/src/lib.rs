@@ -878,6 +878,7 @@ pub fn run() {
             integrations::immich::commands::immich_media_refs,
             integrations::immich::commands::immich_link_media,
             integrations::immich::commands::immich_cancel_download,
+            integrations::immich::commands::immich_download_original,
             integrations::immich::commands::immich_download_proxies,
             integrations::immich::commands::immich_cancel_proxies,
             video::commands::video_ffmpeg_version,

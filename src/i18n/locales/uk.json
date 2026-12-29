@@ -424,6 +424,7 @@
       "denoise_few": "Зменшення шуму",
       "denoise_many": "Зменшення шуму",
       "denoise_other": "Зменшення шуму",
+      "downloadPhotoProxy": "Завантажити проксі",
       "duplicateImage": "Дублювати зображення",
       "duplicateProject": "Дублювати проєкт",
       "enable": "Увімкнути",
@@ -467,6 +468,7 @@
       "videoProject": "Відеопроєкт",
       "virtualCopy": "Віртуальна копія",
       "addToNamedProject": "Додати до {{name}}",
+      "downloadOriginal": "Завантажити оригінал",
       "renameFile_one": "Перейменувати {{count}} файл",
       "renameFile_few": "Перейменувати {{count}} файли",
       "renameFile_many": "Перейменувати {{count}} файлів",
@@ -1601,6 +1603,7 @@
       "imagesCount_few": "{{count}} зображення",
       "imagesCount_many": "{{count}} зображень",
       "imagesCount_other": "{{count}} зображення",
+      "immichPhotoProxy": "Зберігається в Immich — проксі-файл завантажено",
       "immichPlaceholder": "Зберігається в Immich — не завантажено",
       "rejected": "Відхилено",
       "tooltipVirtualCopy": "Віртуальна копія"

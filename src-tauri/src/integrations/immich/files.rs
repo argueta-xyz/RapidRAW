@@ -94,6 +94,7 @@ async fn ensure_proxy(app_handle: &AppHandle, path: &Path, lane: Lane) -> Result
     };
     if !proxy.exists() {
         download(app_handle, &session, &entry.asset_id, &proxy, lane).await?;
+        let _ = app_handle.emit("immich-proxy-ready", json!({ "path": path }));
     }
     Ok(true)
 }

@@ -424,6 +424,7 @@
       "denoise_few": "Шумоподавление",
       "denoise_many": "Шумоподавление",
       "denoise_other": "Шумоподавление",
+      "downloadPhotoProxy": "Скачать прокси",
       "duplicateImage": "Дублировать изображение",
       "duplicateProject": "Дублировать проект",
       "enable": "Включить",
@@ -467,6 +468,7 @@
       "videoProject": "Видеопроект",
       "virtualCopy": "Виртуальная копия",
       "addToNamedProject": "Добавить в {{name}}",
+      "downloadOriginal": "Скачать оригинал",
       "renameFile_one": "Переименовать {{count}} файл",
       "renameFile_few": "Переименовать {{count}} файла",
       "renameFile_many": "Переименовать {{count}} файлов",
@@ -1601,6 +1603,7 @@
       "imagesCount_few": "{{count}} изображения",
       "imagesCount_many": "{{count}} изображений",
       "imagesCount_other": "{{count}} изображений",
+      "immichPhotoProxy": "Хранится в Immich — прокси-файл загружен",
       "immichPlaceholder": "Хранится в Immich — не загружено",
       "rejected": "Отклонено",
       "tooltipVirtualCopy": "Виртуальная копия"

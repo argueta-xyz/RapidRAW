@@ -110,6 +110,13 @@ export function useImmichEvents(refreshLibrary: () => void) {
           toast.error(t('immich.toasts.downloadFailed', { error: payload.error }));
         }
       }),
+      listen<{ path: string }>('immich-proxy-ready', ({ payload }) => {
+        useLibraryStore.getState().setLibrary((state) => ({
+          imageList: state.imageList.map((image) =>
+            image.path.split('?vc=')[0] === payload.path ? { ...image, has_photo_proxy: true } : image,
+          ),
+        }));
+      }),
       listen<ProxiesEvent>('immich-proxies', ({ payload }) => {
         const { jobId, fileName, ...progress } = payload;
         useProcessStore.getState().updateJob(jobId, { progress, stage: fileName ?? undefined });

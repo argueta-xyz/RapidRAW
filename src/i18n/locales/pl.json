@@ -424,6 +424,7 @@
       "denoise_few": "Odszumianie",
       "denoise_many": "Odszumianie",
       "denoise_other": "Odszumianie",
+      "downloadPhotoProxy": "Pobierz proxy",
       "duplicateImage": "Duplikuj obraz",
       "duplicateProject": "Duplikuj projekt",
       "enable": "Włącz",
@@ -467,6 +468,7 @@
       "videoProject": "Projekt wideo",
       "virtualCopy": "Kopia wirtualna",
       "addToNamedProject": "Dodaj do {{name}}",
+      "downloadOriginal": "Pobierz oryginał",
       "renameFile_one": "Zmień nazwę",
       "renameFile_few": "Zmień nazwy {{count}} plików",
       "renameFile_many": "Zmień nazwy {{count}} plików",
@@ -1601,6 +1603,7 @@
       "imagesCount_few": "{{count}} obrazy",
       "imagesCount_many": "{{count}} obrazów",
       "imagesCount_other": "{{count}} obrazów",
+      "immichPhotoProxy": "Zapisane w Immich — proxy pobrane",
       "immichPlaceholder": "Przechowywane w Immich — niepobrane",
       "rejected": "Odrzucone",
       "tooltipVirtualCopy": "Kopia wirtualna"

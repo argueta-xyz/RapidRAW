@@ -446,6 +446,7 @@
       "denoise_few": "تقليل التشويش",
       "denoise_many": "تقليل التشويش",
       "denoise_other": "تقليل التشويش",
+      "downloadPhotoProxy": "تنزيل البروكسي",
       "duplicateImage": "تكرار الصورة",
       "duplicateProject": "تكرار المشروع",
       "enable": "تفعيل",
@@ -505,6 +506,7 @@
       "videoProject": "مشروع فيديو",
       "virtualCopy": "نسخة افتراضية",
       "addToNamedProject": "إضافة إلى {{name}}",
+      "downloadOriginal": "تنزيل الملف الأصلي",
       "renameFile_zero": "إعادة تسمية الملفات",
       "renameFile_one": "إعادة تسمية",
       "renameFile_two": "إعادة تسمية ملفين",
@@ -1707,6 +1709,7 @@
       "imagesCount_few": "{{count}} صور",
       "imagesCount_many": "{{count}} صورةً",
       "imagesCount_other": "{{count}} صورة",
+      "immichPhotoProxy": "محفوظة في Immich — تم تنزيل البروكسي",
       "immichPlaceholder": "مخزّنة في Immich، ولم تُنزَّل بعد",
       "rejected": "مرفوضة",
       "tooltipVirtualCopy": "نسخة افتراضية"
