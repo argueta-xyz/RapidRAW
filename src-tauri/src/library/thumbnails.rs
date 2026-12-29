@@ -4,6 +4,7 @@ use crate::catalog::index::rows::Stamp;
 use crate::decode::as_shot::as_shot;
 use crate::decode::formats::{is_raw_file, is_video_file, is_video_project_file, may_have_alpha};
 use crate::decode::image_loader;
+use crate::decode::photo_proxy;
 use crate::library::file_ops::{is_cloud_placeholder, read_file_mapped};
 use crate::library::listing::enqueue_metadata;
 use crate::library::sidecars::{parse_virtual_path, run_batch_workers};
@@ -108,7 +109,8 @@ fn compute_thumbnail_cache_hash(
     settings: &AppSettings,
 ) -> Option<String> {
     let (source_path, _) = parse_virtual_path(path_str);
-    let img_mod_time = fs::metadata(&source_path)
+    let photo_proxy = photo_proxy::of(&source_path);
+    let img_mod_time = fs::metadata(photo_proxy.as_deref().unwrap_or(&source_path))
         .ok()?
         .modified()
         .ok()?
@@ -363,7 +365,11 @@ fn generate_thumbnail_data_with_metadata(
                 let mmap_guard;
                 let vec_guard;
 
-                let file_slice: &[u8] = match read_file_mapped(&source_path) {
+                let file_slice: &[u8] = match read_file_mapped(
+                    photo_proxy::of(&source_path)
+                        .as_deref()
+                        .unwrap_or(&source_path),
+                ) {
                     Ok(mmap) => {
                         mmap_guard = Some(mmap);
                         mmap_guard.as_ref().unwrap()
@@ -840,9 +846,12 @@ pub fn generate_single_thumbnail_and_cache(
     let (metadata, rating, is_edited, adjustments_bytes) =
         read_thumbnail_sidecar(path_str, app_handle, settings);
 
-    if let Some(remote) =
-        crate::integrations::immich::placeholder_thumbnail(app_handle, path_str, thumb_cache_dir)
-    {
+    if let Some(remote) = crate::integrations::immich::placeholder_thumbnail(
+        app_handle,
+        path_str,
+        thumb_cache_dir,
+        is_edited,
+    ) {
         return remote.map(|(small, medium)| (small, medium, rating, is_edited));
     }
 
@@ -859,7 +868,7 @@ pub fn generate_single_thumbnail_and_cache(
         ));
     }
 
-    if is_cloud_placeholder(&source_path) {
+    if is_cloud_placeholder(&source_path) && photo_proxy::of(&source_path).is_none() {
         return None;
     }
 

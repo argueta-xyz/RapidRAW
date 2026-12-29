@@ -14,9 +14,11 @@ pub fn placeholder_thumbnail(
     app_handle: &AppHandle,
     path_str: &str,
     thumb_cache_dir: &Path,
+    is_edited: bool,
 ) -> Option<Option<(String, String)>> {
     let (source, _) = crate::library::sidecars::parse_virtual_path(path_str);
-    if !is_placeholder(&source) {
+    if !is_placeholder(&source) || (is_edited && crate::decode::photo_proxy::of(&source).is_some())
+    {
         return None;
     }
     let asset_id = registry::get(&source)?.listed_asset_id;
