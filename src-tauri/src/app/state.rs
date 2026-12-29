@@ -168,6 +168,7 @@ pub struct LoadedImage {
     pub source_time: Option<f64>,
     pub footage: bool,
     pub lens_source: Option<String>,
+    pub is_photo_proxy: bool,
 }
 
 impl LoadedImage {

@@ -20,7 +20,7 @@ use tauri::AppHandle;
 use client::ImmichClient;
 
 pub use config::ImmichSettings;
-pub use files::{ensure_local, ensure_media, project_originals_size};
+pub use files::{ensure_editable, ensure_local, ensure_media, project_originals_size};
 pub use thumbnails::placeholder_thumbnail;
 pub use trash::trash_remote;
 pub use uploads::{VideoUpload, add_to_album, on_exported};

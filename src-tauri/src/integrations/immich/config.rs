@@ -12,6 +12,8 @@ pub struct ImmichSettings {
     pub cache_limit_gb: u32,
     pub export_album: String,
     pub export_with_original: bool,
+    pub photo_proxies: bool,
+    pub preview_server_url: String,
 }
 
 impl Default for ImmichSettings {
@@ -21,11 +23,17 @@ impl Default for ImmichSettings {
             cache_limit_gb: 20,
             export_album: "source".to_string(),
             export_with_original: true,
+            photo_proxies: false,
+            preview_server_url: String::new(),
         }
     }
 }
 
 impl ImmichSettings {
+    pub fn uses_photo_proxies(&self) -> bool {
+        self.photo_proxies && !self.preview_server_url.trim().is_empty()
+    }
+
     pub fn same_library(&self, other: &ImmichSettings) -> bool {
         self.server_url.trim() == other.server_url.trim()
     }

@@ -694,8 +694,9 @@ pub(crate) async fn export_images_impl(
                             .unwrap_or_else(|e| e.into_inner())
                             .clone()
                             .filter(|loaded| {
-                                parse_virtual_path(&loaded.path).0
-                                    == parse_virtual_path(&source_path_str).0
+                                !loaded.is_photo_proxy
+                                    && parse_virtual_path(&loaded.path).0
+                                        == parse_virtual_path(&source_path_str).0
                             })
                     } else {
                         None

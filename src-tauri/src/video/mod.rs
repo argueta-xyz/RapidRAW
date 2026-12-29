@@ -382,6 +382,7 @@ pub fn frame_source(
         source_time: Some(time),
         footage,
         lens_source: reference,
+        is_photo_proxy: false,
     }
 }
 

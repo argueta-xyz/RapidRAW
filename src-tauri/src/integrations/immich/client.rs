@@ -146,6 +146,7 @@ fn asset_id<'de, D: Deserializer<'de>>(deserializer: D) -> Result<String, D::Err
 const PAGE_SIZE: u32 = 1000;
 const PARALLEL_PAGES: u32 = 4;
 const READ_TIMEOUT: Duration = Duration::from_secs(30);
+const PROXY_TIMEOUT: Duration = Duration::from_secs(300);
 const UPLOAD_CHUNK: usize = 64 * 1024;
 const ANSWER_WAIT: Duration = Duration::from_secs(180);
 const ANSWER_BYTES_PER_SECOND: u64 = 8 * 1024 * 1024;
@@ -368,6 +369,15 @@ impl ImmichClient {
             .header(ACCEPT_ENCODING, "identity")
     }
 
+    fn proxy_request(&self, server_url: &str, asset_id: &str) -> RequestBuilder {
+        let base = server_url.trim().trim_end_matches('/');
+        self.patient
+            .get(format!("{base}/previews/{asset_id}"))
+            .timeout(PROXY_TIMEOUT)
+            .header("x-api-key", &self.api_key)
+            .header(ACCEPT_ENCODING, "identity")
+    }
+
     fn resumed(request: RequestBuilder, from: u64) -> RequestBuilder {
         if from > 0 {
             request.header(RANGE, format!("bytes={from}-"))
@@ -384,6 +394,18 @@ impl ImmichClient {
     ) -> Result<(), String> {
         let request = || self.original_request(asset_id);
         self.download(request, "original download", target, progress)
+            .await
+    }
+
+    pub async fn download_proxy(
+        &self,
+        server_url: &str,
+        asset_id: &str,
+        target: &Path,
+        progress: impl FnMut(u64, Option<u64>),
+    ) -> Result<(), String> {
+        let request = || self.proxy_request(server_url, asset_id);
+        self.download(request, "photo proxy download", target, progress)
             .await
     }
 

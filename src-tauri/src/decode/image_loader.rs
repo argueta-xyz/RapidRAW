@@ -62,6 +62,7 @@ pub struct LoadImageResult {
     pub as_shot_white_balance: WhiteBalance,
     pub has_camera_match: bool,
     pub is_embedded_preview: bool,
+    pub is_photo_proxy: bool,
 }
 
 pub fn load_and_prepare(
@@ -1245,6 +1246,8 @@ pub fn decode_pristine(
     settings: &AppSettings,
     cancel_token: Option<(Arc<AtomicUsize>, usize)>,
 ) -> Result<(DynamicImage, HashMap<String, String>), String> {
+    let photo_proxy = photo_proxy::of(source_path);
+    let source_path = photo_proxy.as_deref().unwrap_or(source_path);
     if crate::library::file_ops::is_cloud_placeholder(source_path) {
         return Err(format!(
             "'{}' is stored in iCloud and hasn't been downloaded yet. Download it in Finder, then try again.",
@@ -1383,7 +1386,8 @@ pub async fn load_image(
             .clear();
     }
 
-    crate::integrations::immich::ensure_local(&app_handle, &source_path).await?;
+    crate::integrations::immich::ensure_editable(&app_handle, &source_path).await?;
+    let is_photo_proxy = photo_proxy::of(&source_path).is_some();
 
     let metadata = crate::metadata::xmp::load_shown(&source_path, &sidecar_path, false);
 
@@ -1439,6 +1443,7 @@ pub async fn load_image(
         source_time: None,
         footage: false,
         lens_source: None,
+        is_photo_proxy,
     });
 
     crate::ai::jobs::prioritize(&app_handle, &path);
@@ -1452,5 +1457,6 @@ pub async fn load_image(
         as_shot_white_balance: as_shot.white_balance,
         has_camera_match: as_shot.camera_match.is_some(),
         is_embedded_preview: is_embedded_preview(&source_path_str),
+        is_photo_proxy,
     })
 }

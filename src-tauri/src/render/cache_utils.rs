@@ -444,7 +444,8 @@ pub fn stable_decode_settings(settings: &AppSettings) -> String {
 
 impl DecodeFingerprint {
     pub fn for_file(path: &Path, settings: &AppSettings) -> Option<Self> {
-        let metadata = std::fs::metadata(path).ok()?;
+        let photo_proxy = crate::decode::photo_proxy::of(path);
+        let metadata = std::fs::metadata(photo_proxy.as_deref().unwrap_or(path)).ok()?;
         let mut hasher = DefaultHasher::new();
         decode_settings(settings).hash(&mut hasher);
         Some(Self {

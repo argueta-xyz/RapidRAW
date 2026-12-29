@@ -16,6 +16,8 @@ use tokio::sync::{Notify, Semaphore};
 use super::client::is_asset_id;
 use super::registry::AssetDetails;
 use super::{Session, registry, session};
+use crate::decode::formats::is_raw_file;
+use crate::decode::photo_proxy;
 
 const LAST_USED: &str = ".last-used";
 const PARTIAL: &str = ".part";
@@ -46,6 +48,37 @@ pub async fn ensure_local(app_handle: &AppHandle, path: &Path) -> Result<(), Str
         super::fetch_edits(app_handle, path).await;
     }
     Ok(())
+}
+
+pub async fn ensure_editable(app_handle: &AppHandle, path: &Path) -> Result<(), String> {
+    match ensure_proxy(app_handle, path, Lane::Open).await {
+        Ok(true) => {
+            mark_used(path);
+            super::fetch_edits(app_handle, path).await;
+            Ok(())
+        }
+        Ok(false) => ensure_local(app_handle, path).await,
+        Err(e) if e == CANCELLED => Err(e),
+        Err(e) => {
+            log::warn!("Opening the original of {}: {e}", path.display());
+            ensure_local(app_handle, path).await
+        }
+    }
+}
+
+async fn ensure_proxy(app_handle: &AppHandle, path: &Path, lane: Lane) -> Result<bool, String> {
+    let Some(entry) = registry::get(path).filter(|_| !path.exists() && is_raw_file(path)) else {
+        return Ok(false);
+    };
+    let session = session(app_handle)?;
+    let Some(proxy) = photo_proxy::beside(path).filter(|_| session.settings.uses_photo_proxies())
+    else {
+        return Ok(false);
+    };
+    if !proxy.exists() {
+        download(app_handle, &session, &entry.asset_id, &proxy, lane).await?;
+    }
+    Ok(true)
 }
 
 pub async fn ensure_media(app_handle: &AppHandle, path: &Path) -> Result<(), String> {
@@ -197,6 +230,33 @@ async fn fetch(
     tokio::fs::create_dir_all(parent)
         .await
         .map_err(|e| format!("Cannot create '{}': {e}", parent.display()))?;
+    let mut reported: Option<Instant> = None;
+    let mut progress = |current: u64, total: Option<u64>| {
+        if reported.is_some_and(|at| at.elapsed() < PROGRESS_INTERVAL) {
+            return;
+        }
+        reported = Some(Instant::now());
+        report(
+            app_handle,
+            path,
+            json!({ "state": "progress", "current": current, "total": total }),
+        );
+    };
+    if photo_proxy::is_proxy_file(path) {
+        let partial = parent.join(format!(".{asset_id}.proxy{PARTIAL}"));
+        let server_url = &session.settings.preview_server_url;
+        session
+            .client
+            .download_proxy(server_url, asset_id, &partial, &mut progress)
+            .await?;
+        let bytes = tokio::fs::read(&partial).await.map_err(|e| e.to_string())?;
+        if !photo_proxy::is_photo_proxy(&bytes) {
+            let _ = tokio::fs::remove_file(&partial).await;
+            return Err("The preview server did not send a photo proxy".to_string());
+        }
+        return std::fs::rename(&partial, path)
+            .map_err(|e| format!("Cannot write '{}': {e}", path.display()));
+    }
     let details = match registry::details(asset_id) {
         Some(details) => details,
         None => session
@@ -211,18 +271,6 @@ async fn fetch(
             .unwrap_or_default(),
     };
     let partial = parent.join(format!(".{asset_id}{PARTIAL}"));
-    let mut reported: Option<Instant> = None;
-    let mut progress = |current: u64, total: Option<u64>| {
-        if reported.is_some_and(|at| at.elapsed() < PROGRESS_INTERVAL) {
-            return;
-        }
-        reported = Some(Instant::now());
-        report(
-            app_handle,
-            path,
-            json!({ "state": "progress", "current": current, "total": total }),
-        );
-    };
     let checksum = details.checksum.as_deref();
     let original_path = details.original_path.as_deref();
     session
@@ -394,7 +442,9 @@ fn is_cached_data(name: &str) -> bool {
         || name.ends_with(".rrdata")
         || name.ends_with(".rrexif")
         || crate::decode::formats::is_video_project_file(name));
-    original || (name.starts_with('.') && name.ends_with(PARTIAL))
+    original
+        || photo_proxy::is_proxy_file(Path::new(name))
+        || (name.starts_with('.') && name.ends_with(PARTIAL))
 }
 
 struct CachedFile {
