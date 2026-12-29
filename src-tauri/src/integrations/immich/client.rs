@@ -1,4 +1,4 @@
-use reqwest::header::{CONTENT_RANGE, RANGE};
+use reqwest::header::{ACCEPT_ENCODING, CONTENT_RANGE, RANGE};
 use reqwest::multipart::{Form, Part};
 use reqwest::{Body, Client, Method, RequestBuilder, Response, StatusCode};
 use serde::de::{DeserializeOwned, Deserializer, Error as _};
@@ -364,7 +364,9 @@ impl ImmichClient {
     }
 
     fn original_request(&self, asset_id: &str, from: u64) -> RequestBuilder {
-        let request = self.request(Method::GET, &format!("/assets/{asset_id}/original"));
+        let request = self
+            .request(Method::GET, &format!("/assets/{asset_id}/original"))
+            .header(ACCEPT_ENCODING, "identity");
         if from > 0 {
             request.header(RANGE, format!("bytes={from}-"))
         } else {
