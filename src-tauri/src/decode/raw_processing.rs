@@ -763,6 +763,9 @@ pub fn get_fast_demosaic_scale_factor(
     decoded_width: u32,
     decoded_height: u32,
 ) -> f32 {
+    if let Some(header) = crate::decode::photo_proxy::header(file_bytes) {
+        return decoded_width as f32 / header.width as f32;
+    }
     if let Some((raw_width, raw_height)) = raw_dimensions(file_bytes) {
         let max_orig = (raw_width as f32).max(raw_height as f32);
         let max_comp = (decoded_width as f32).max(decoded_height as f32);

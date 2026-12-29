@@ -829,6 +829,9 @@ pub fn read_rrexif_sidecar(image_path: &Path) -> Option<HashMap<String, String>>
 }
 
 pub fn read_exif_data_from_bytes(path: &str, file_bytes: &[u8]) -> HashMap<String, String> {
+    if let Some(header) = crate::decode::photo_proxy::header(file_bytes) {
+        return header.exif;
+    }
     if is_raw_file(path)
         && let Some(map) = extract_metadata(file_bytes)
     {

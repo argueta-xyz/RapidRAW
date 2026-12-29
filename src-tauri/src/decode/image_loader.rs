@@ -6,6 +6,7 @@ use crate::decode::avif::ContainerColor;
 use crate::decode::baseline_exposure::is_nikon_adobe_rgb;
 use crate::decode::formats::{is_raw_file, is_video_file};
 use crate::decode::hdr_source::{self, GainMap, HdrTransfer};
+use crate::decode::photo_proxy;
 use crate::decode::white_balance::WhiteBalance;
 
 use crate::library::file_ops::read_file_mapped;
@@ -202,6 +203,16 @@ fn decode_base_image(
         return crate::video::poster_frame(Path::new(path_for_ext_check), None)
             .map(|image| (image, None))
             .map_err(|e| anyhow!(e));
+    }
+
+    if photo_proxy::is_photo_proxy(bytes) {
+        let full_size = !(use_fast_raw_dev && is_raw_file(path_for_ext_check));
+        let (image, header) = photo_proxy::decode(bytes, full_size)?;
+        as_shot::remember(path_for_ext_check, header.as_shot);
+        if !use_fast_raw_dev {
+            set_embedded_preview(path_for_ext_check, header.is_embedded_preview);
+        }
+        return Ok((image, None));
     }
 
     crate::metadata::sidecar::persist_exif_if_missing(

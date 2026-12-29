@@ -142,7 +142,7 @@ fn encode_tile(raster: &Raster, tile_x: usize, tile_y: usize) -> Result<Vec<u8>,
         .map_err(|e| format!("Failed to compress DNG data: {}", e))
 }
 
-fn xyz_to_working() -> Vec<f64> {
+pub fn xyz_to_working() -> Vec<f64> {
     let matrix = WORKING.to_xyz().inverse();
     (0..3)
         .flat_map(|row| (0..3).map(move |col| matrix.col(col)[row]))

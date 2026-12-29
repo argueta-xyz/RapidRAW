@@ -50,6 +50,9 @@ pub fn as_shot_from_bytes(path: &str, file_bytes: &[u8]) -> AsShot {
 }
 
 fn read_from_bytes(source_path: &str, file_bytes: &[u8]) -> Option<AsShot> {
+    if crate::decode::photo_proxy::is_photo_proxy(file_bytes) {
+        return Some(crate::decode::photo_proxy::header(file_bytes)?.as_shot);
+    }
     if is_raw_file(source_path) {
         return Some(AsShot {
             camera_match: crate::decode::raw_processing::read_camera_match(file_bytes),
