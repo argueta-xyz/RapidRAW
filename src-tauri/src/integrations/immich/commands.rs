@@ -141,7 +141,15 @@ pub async fn immich_get_images(
     app_handle: AppHandle,
 ) -> Result<Vec<ImageFile>, String> {
     let session = session(&app_handle)?;
-    let resolved = resolve::listing(&session.client, &filter, &session.cache_dir).await?;
+    let started = std::time::Instant::now();
+    let resolved = resolve::listing(&app_handle, &session, &filter)
+        .await
+        .inspect_err(|e| log::error!("Could not list the Immich photos: {e}"))?;
+    log::info!(
+        "Listed {} Immich photos in {:.1}s",
+        resolved.len(),
+        started.elapsed().as_secs_f32()
+    );
 
     let mut local_paths = Vec::new();
     let mut placeholders = Vec::new();

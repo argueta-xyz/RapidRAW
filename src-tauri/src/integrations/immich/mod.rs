@@ -6,6 +6,7 @@ mod media;
 mod registry;
 mod resolve;
 mod secrets;
+mod stacks;
 mod sync;
 mod thumbnails;
 mod trash;
@@ -30,6 +31,7 @@ struct Session {
     client: Arc<ImmichClient>,
     server: String,
     cache_dir: PathBuf,
+    stacks: stacks::StackList,
 }
 
 static SESSION: LazyLock<RwLock<Option<Arc<Session>>>> = LazyLock::new(|| RwLock::new(None));
@@ -55,6 +57,7 @@ fn session(app_handle: &AppHandle) -> Result<Arc<Session>, String> {
         client,
         server,
         cache_dir,
+        stacks: Default::default(),
     });
     *SESSION.write().unwrap() = Some(session.clone());
     files::prune_cache_later(app_handle, &session);

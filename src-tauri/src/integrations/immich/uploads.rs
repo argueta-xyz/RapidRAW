@@ -9,7 +9,7 @@ use tauri::{AppHandle, Emitter, Manager};
 
 use super::client::ImmichClient;
 use super::registry::RemoteImage;
-use super::{Session, registry, session, sync};
+use super::{Session, registry, session, stacks, sync};
 use crate::video::metadata;
 
 const CANCEL_POLL: Duration = Duration::from_millis(100);
@@ -175,7 +175,9 @@ async fn upload_export(
                 ids.push(asset.id);
             }
         }
-        if let Err(e) = client.create_stack(&ids).await {
+        let created = client.create_stack(&ids).await;
+        stacks::forget(session).await;
+        if let Err(e) = created {
             if client.owns(&ids[1]).await != Ok(false) {
                 return Err(e);
             }

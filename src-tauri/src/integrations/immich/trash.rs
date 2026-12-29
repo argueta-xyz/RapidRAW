@@ -2,7 +2,7 @@ use serde_json::json;
 use tauri::{AppHandle, Emitter};
 
 use super::client::ImmichClient;
-use super::{registry, session};
+use super::{registry, session, stacks};
 
 pub fn trash_remote(
     app_handle: &AppHandle,
@@ -45,6 +45,7 @@ pub fn trash_remote(
     tauri::async_runtime::spawn(async move {
         let mut ids = ids;
         let result = trash_assets(&session.client, &mut ids, whole_stack).await;
+        stacks::forget(&session).await;
         registry::done_trashing(&ids);
         match &result {
             Ok(()) => {

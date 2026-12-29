@@ -2,9 +2,12 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
+use std::sync::Arc;
+use tauri::AppHandle;
 
-use super::client::{Asset, ImmichClient, Stack};
+use super::client::{Asset, Stack};
 use super::registry::{self, AssetDetails, RemoteImage};
+use super::{Session, stacks};
 
 #[derive(Debug, Clone)]
 pub struct Resolved {
@@ -72,12 +75,12 @@ pub fn cache_path(asset: &Asset, cache_dir: &Path) -> PathBuf {
 }
 
 struct StackIndex {
-    stacks: Vec<Stack>,
+    stacks: Arc<Vec<Stack>>,
     by_asset: HashMap<String, usize>,
 }
 
 impl StackIndex {
-    fn new(stacks: Vec<Stack>) -> Self {
+    fn new(stacks: Arc<Vec<Stack>>) -> Self {
         let by_asset = stacks
             .iter()
             .enumerate()
@@ -141,10 +144,11 @@ fn is_raw(asset: &Asset) -> bool {
 }
 
 pub async fn listing(
-    client: &ImmichClient,
+    app_handle: &AppHandle,
+    session: &Arc<Session>,
     filter: &Filter,
-    cache_dir: &Path,
 ) -> Result<Vec<Resolved>, String> {
+    let (client, cache_dir) = (&session.client, session.cache_dir.as_path());
     let mut query = filter.to_query();
     query["order"] = json!("desc");
     let found = match &filter.asset_id {
@@ -155,7 +159,7 @@ pub async fn listing(
         .into_iter()
         .filter(|asset| is_listed(asset) && !asset.is_trashed && !registry::is_trashing(&asset.id))
         .collect();
-    let stacks = StackIndex::new(client.stacks().await?);
+    let stacks = StackIndex::new(stacks::current(app_handle, session).await?);
     let assets = if filter.not_in_album {
         without_sorted_stacks(assets, &stacks)
     } else {

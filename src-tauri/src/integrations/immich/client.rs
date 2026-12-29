@@ -30,7 +30,7 @@ fn range_start(response: &Response) -> Option<u64> {
         .ok()
 }
 
-#[derive(Deserialize, Debug, Clone)]
+#[derive(Deserialize, Serialize, Debug, Clone, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct Asset {
     #[serde(deserialize_with = "asset_id")]
@@ -96,7 +96,7 @@ pub struct UploadResult {
     pub status: String,
 }
 
-#[derive(Deserialize, Debug, Clone)]
+#[derive(Deserialize, Serialize, Debug, Clone, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct Stack {
     pub primary_asset_id: String,
