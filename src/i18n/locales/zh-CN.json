@@ -1518,7 +1518,8 @@
         "move": "移动文件",
         "immichDownload": "Immich 下载",
         "keywordSuggestions": "关键字建议",
-        "keywordRewrite": "关键字更新"
+        "keywordRewrite": "关键字更新",
+        "photoProxies": "照片代理"
       },
       "openInLibrary": "在图库中打开",
       "recent": "最近",

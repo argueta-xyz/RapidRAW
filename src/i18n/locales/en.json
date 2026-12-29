@@ -1518,7 +1518,8 @@
         "move": "Move files",
         "immichDownload": "Immich download",
         "keywordSuggestions": "Keyword suggestions",
-        "keywordRewrite": "Keyword update"
+        "keywordRewrite": "Keyword update",
+        "photoProxies": "Photo Proxies"
       },
       "openInLibrary": "Open in Library",
       "recent": "Recent",

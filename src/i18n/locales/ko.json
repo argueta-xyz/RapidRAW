@@ -1518,7 +1518,8 @@
         "move": "파일 이동",
         "immichDownload": "Immich 다운로드",
         "keywordSuggestions": "키워드 제안",
-        "keywordRewrite": "키워드 업데이트"
+        "keywordRewrite": "키워드 업데이트",
+        "photoProxies": "사진 프록시"
       },
       "openInLibrary": "라이브러리에서 열기",
       "recent": "최근",

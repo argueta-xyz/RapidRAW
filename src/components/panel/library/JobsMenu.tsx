@@ -63,7 +63,7 @@ import { Invokes } from '../../../types/invokes';
 import { Progress } from '../../../types/library';
 import { TextColor, TextColors, TextVariants, TextWeights } from '../../../types/typography';
 import { formatBytes } from '../../../utils/formatBytes';
-import { cancelImmichDownload } from '../../../utils/immichApi';
+import { cancelImmichDownload, cancelPhotoProxies } from '../../../utils/immichApi';
 
 const POPOVER_WIDTH = 320;
 const MAX_LISTED_AI_JOBS = 50;
@@ -96,6 +96,7 @@ const JOB_ICONS: Record<JobKind, LucideIcon> = {
   [JobKind.LibraryScan]: FolderSearch,
   [JobKind.ModelDownload]: Download,
   [JobKind.Move]: FolderSymlink,
+  [JobKind.PhotoProxies]: Download,
 };
 
 const VIDEO_TASK_ICONS: Record<string, LucideIcon> = {
@@ -131,7 +132,7 @@ const formatJobProgress = (job: Job, t: TFunction, language: string, current = j
   isTransferJob(job.kind)
     ? formatPercent(progressFraction({ ...job.progress, current }), language)
     : t('library.aiJobs.progress', {
-        current: current.toLocaleString(language),
+        current: Math.floor(current).toLocaleString(language),
         total: job.progress.total.toLocaleString(language),
       });
 
@@ -149,8 +150,27 @@ const formatRemaining = (seconds: number, language: string) => {
 
 const RATE_SETTLE_MS = 1000;
 
+const settledRate = (transfer: Job['transfer']) =>
+  transfer && transfer.at - transfer.since >= RATE_SETTLE_MS ? transfer.bytesPerSecond : null;
+
+const formatProxies = ({ progress, transfer, startedAt }: Job, t: TFunction, language: string) => {
+  const { bytes = 0, current = 0, total } = progress;
+  const rate = settledRate(transfer);
+  return [
+    formatBytes(bytes, t, 1),
+    rate ? t('library.jobs.rate', { size: formatBytes(rate, t, 1) }) : null,
+    transfer && current >= 1 && total > current
+      ? t('library.jobs.remaining', {
+          time: formatRemaining((((transfer.at - startedAt) / current) * (total - current)) / 1000, language),
+        })
+      : null,
+  ]
+    .filter(Boolean)
+    .join(' · ');
+};
+
 const formatTransfer = ({ progress: { current = 0, total }, transfer }: Job, t: TFunction, language: string) => {
-  const rate = transfer && transfer.at - transfer.since >= RATE_SETTLE_MS ? transfer.bytesPerSecond : null;
+  const rate = settledRate(transfer);
   const known = total > 0;
   return [
     known
@@ -344,6 +364,15 @@ const jobCancel = (job: Job, t: TFunction) => {
       },
     };
   }
+  if (job.kind === JobKind.PhotoProxies) {
+    return {
+      tooltip: t('library.jobs.cancelDownload'),
+      run: () => {
+        useProcessStore.getState().updateJob(job.id, { status: JobStatus.Cancelling });
+        return cancelPhotoProxies(job.id);
+      },
+    };
+  }
   return null;
 };
 
@@ -387,6 +416,7 @@ function JobRow({ job, onNavigateToFolder }: { job: Job; onNavigateToFolder?(pat
     !showProgress && job.progress.total > 0 ? formatJobAmount(job, t) : null,
     job.skipped ? t('library.jobs.skipped', { count: job.skipped }) : null,
     detail ? libraryName(detail) : null,
+    isActive && job.kind === JobKind.PhotoProxies ? job.stage : null,
     job.finishedAt !== null ? formatRelativeTime(job.finishedAt, i18n.language) : null,
   ]
     .filter(Boolean)
@@ -424,7 +454,13 @@ function JobRow({ job, onNavigateToFolder }: { job: Job; onNavigateToFolder?(pat
       isActive={isActive}
       fraction={showProgress ? progressFraction(job.progress) : null}
       status={
-        isActive && isTransferJob(job.kind) && job.progress.current ? formatTransfer(job, t, i18n.language) : undefined
+        !isActive
+          ? undefined
+          : job.progress.bytes
+            ? formatProxies(job, t, i18n.language)
+            : isTransferJob(job.kind) && job.progress.current
+              ? formatTransfer(job, t, i18n.language)
+              : undefined
       }
       trailing={jobTrailing(job, t, i18n.language)}
       action={action}

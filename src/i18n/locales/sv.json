@@ -1518,7 +1518,8 @@
         "move": "Flytta filer",
         "immichDownload": "Hämtning från Immich",
         "keywordSuggestions": "Förslag på nyckelord",
-        "keywordRewrite": "Uppdatering av nyckelord"
+        "keywordRewrite": "Uppdatering av nyckelord",
+        "photoProxies": "Fotoproxyfiler"
       },
       "openInLibrary": "Öppna i biblioteket",
       "recent": "Senaste",

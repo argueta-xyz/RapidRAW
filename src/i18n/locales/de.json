@@ -1518,7 +1518,8 @@
         "move": "Dateien verschieben",
         "immichDownload": "Immich-Download",
         "keywordSuggestions": "Stichwortvorschläge",
-        "keywordRewrite": "Stichwort-Aktualisierung"
+        "keywordRewrite": "Stichwort-Aktualisierung",
+        "photoProxies": "Foto-Proxys"
       },
       "openInLibrary": "In der Bibliothek öffnen",
       "recent": "Zuletzt",

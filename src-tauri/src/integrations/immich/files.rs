@@ -2,12 +2,14 @@ use base64::{
     Engine as _,
     engine::general_purpose::{STANDARD as BASE64, STANDARD_NO_PAD as BASE64_NO_PAD},
 };
-use futures::FutureExt;
 use futures::future::{BoxFuture, Shared};
+use futures::{FutureExt, StreamExt, stream};
+use serde::Serialize;
 use serde_json::{Value, json};
 use std::collections::{HashMap, HashSet};
 use std::io::Read;
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
 use std::sync::{Arc, LazyLock, Mutex, PoisonError, RwLock};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 use tauri::{AppHandle, Emitter};
@@ -23,6 +25,7 @@ const LAST_USED: &str = ".last-used";
 const PARTIAL: &str = ".part";
 const MAX_DOWNLOADS: usize = 3;
 const PROGRESS_INTERVAL: Duration = Duration::from_millis(200);
+const PROXIES_INTERVAL: Duration = Duration::from_millis(500);
 const CANCELLED: &str = "Download cancelled";
 
 type Finished = Shared<BoxFuture<'static, Result<(), String>>>;
@@ -39,9 +42,12 @@ struct Download {
     promote: Arc<Notify>,
     finished: Finished,
     quiet: bool,
+    received: u64,
+    size: Option<u64>,
 }
 
 static DOWNLOADS: LazyLock<Mutex<HashMap<PathBuf, Download>>> = LazyLock::new(Default::default);
+static PROXY_JOBS: LazyLock<Mutex<HashMap<String, Arc<Notify>>>> = LazyLock::new(Default::default);
 static SLOTS: Semaphore = Semaphore::const_new(MAX_DOWNLOADS);
 static PINNED: LazyLock<RwLock<HashSet<PathBuf>>> = LazyLock::new(Default::default);
 
@@ -90,6 +96,112 @@ async fn ensure_proxy(app_handle: &AppHandle, path: &Path, lane: Lane) -> Result
         download(app_handle, &session, &entry.asset_id, &proxy, lane).await?;
     }
     Ok(true)
+}
+
+#[derive(Serialize, Default)]
+pub struct ProxiesReport {
+    cancelled: bool,
+    error: Option<String>,
+}
+
+pub async fn download_proxies(
+    app_handle: &AppHandle,
+    job_id: String,
+    paths: &[String],
+) -> Result<ProxiesReport, String> {
+    let session = session(app_handle)?;
+    let missing: HashSet<PathBuf> = paths
+        .iter()
+        .map(|path| crate::library::sidecars::parse_virtual_path(path).0)
+        .filter(|path| {
+            is_raw_file(path) && registry::is_placeholder(path) && photo_proxy::of(path).is_none()
+        })
+        .collect();
+    let proxies: Vec<PathBuf> = missing
+        .iter()
+        .filter_map(|path| photo_proxy::beside(path))
+        .collect();
+    let finished = &AtomicUsize::new(0);
+    let finished_bytes = &AtomicU64::new(0);
+    let progress = || {
+        let mut current = finished.load(Ordering::Relaxed) as f64;
+        let mut bytes = finished_bytes.load(Ordering::Relaxed);
+        let mut leading: Option<(u64, &Path)> = None;
+        {
+            let downloads = downloads();
+            for proxy in &proxies {
+                let Some(download) = downloads.get(proxy) else {
+                    continue;
+                };
+                bytes += download.received;
+                if let Some(size) = download.size.filter(|size| *size > 0) {
+                    current += download.received as f64 / size as f64;
+                }
+                if leading.is_none_or(|(received, _)| download.received > received) {
+                    leading = Some((download.received, proxy));
+                }
+            }
+        }
+        let _ = app_handle.emit(
+            "immich-proxies",
+            json!({
+                "jobId": job_id,
+                "current": current,
+                "total": proxies.len(),
+                "bytes": bytes,
+                "fileName": leading.and_then(|(_, proxy)| photo_proxy::source_name(proxy)),
+            }),
+        );
+    };
+    progress();
+
+    let cancel = Arc::new(Notify::new());
+    proxy_jobs().insert(job_id.clone(), cancel.clone());
+    let mut report = ProxiesReport::default();
+    let mut downloads = stream::iter(missing)
+        .map(|path| async move {
+            ensure_proxy(app_handle, &path, Lane::Quiet)
+                .await
+                .inspect_err(|e| {
+                    log::warn!("No photo proxy of {}: {e}", path.display());
+                })?;
+            let size = photo_proxy::of(&path)
+                .and_then(|proxy| std::fs::metadata(proxy).ok())
+                .map_or(0, |metadata| metadata.len());
+            finished_bytes.fetch_add(size, Ordering::Relaxed);
+            finished.fetch_add(1, Ordering::Relaxed);
+            super::fetch_edits(app_handle, &path).await;
+            Ok::<(), String>(())
+        })
+        .buffer_unordered(MAX_DOWNLOADS);
+    let mut ticks = tokio::time::interval(PROXIES_INTERVAL);
+    loop {
+        tokio::select! {
+            _ = ticks.tick() => progress(),
+            () = cancel.notified() => {
+                report.cancelled = true;
+                break;
+            }
+            downloaded = downloads.next() => match downloaded {
+                Some(Ok(())) => {}
+                Some(Err(e)) => report.error = Some(e),
+                None => break,
+            },
+        }
+    }
+    proxy_jobs().remove(&job_id);
+    prune_cache_later(app_handle, &session);
+    Ok(report)
+}
+
+fn proxy_jobs() -> std::sync::MutexGuard<'static, HashMap<String, Arc<Notify>>> {
+    PROXY_JOBS.lock().unwrap_or_else(PoisonError::into_inner)
+}
+
+pub fn cancel_proxies(job_id: &str) {
+    if let Some(cancel) = proxy_jobs().get(job_id) {
+        cancel.notify_one();
+    }
 }
 
 pub async fn ensure_media(app_handle: &AppHandle, path: &Path) -> Result<(), String> {
@@ -171,6 +283,8 @@ async fn download(
                         promote,
                         finished: finished.clone(),
                         quiet: lane == Lane::Quiet,
+                        received: 0,
+                        size: None,
                     },
                 );
                 finished
@@ -262,7 +376,11 @@ async fn fetch(
             return;
         }
         reported = Some(Instant::now());
-        let quiet = downloads().get(path).is_some_and(|download| download.quiet);
+        let quiet = downloads().get_mut(path).is_some_and(|download| {
+            download.received = current;
+            download.size = total;
+            download.quiet
+        });
         if quiet {
             return;
         }

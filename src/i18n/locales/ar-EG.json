@@ -1734,7 +1734,8 @@
         "move": "نقل الملفات",
         "immichDownload": "تنزيل من Immich",
         "keywordSuggestions": "اقتراحات الوسوم",
-        "keywordRewrite": "تحديث الوسوم"
+        "keywordRewrite": "تحديث الوسوم",
+        "photoProxies": "نسخ البروكسي للصور"
       },
       "openInLibrary": "فتح في المكتبة",
       "recent": "الأخيرة",

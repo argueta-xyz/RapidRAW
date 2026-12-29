@@ -1626,7 +1626,8 @@
         "move": "Přesun souborů",
         "immichDownload": "Stahování z Immiche",
         "keywordSuggestions": "Návrhy klíčových slov",
-        "keywordRewrite": "Aktualizace klíčových slov"
+        "keywordRewrite": "Aktualizace klíčových slov",
+        "photoProxies": "Proxy fotek"
       },
       "openInLibrary": "Otevřít v knihovně",
       "recent": "Nedávné",

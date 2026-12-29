@@ -1518,7 +1518,8 @@
         "move": "ファイルの移動",
         "immichDownload": "Immich からのダウンロード",
         "keywordSuggestions": "キーワード候補",
-        "keywordRewrite": "キーワードの更新"
+        "keywordRewrite": "キーワードの更新",
+        "photoProxies": "写真プロキシ"
       },
       "openInLibrary": "ライブラリで開く",
       "recent": "最近",

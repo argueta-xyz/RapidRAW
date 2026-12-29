@@ -1518,7 +1518,8 @@
         "move": "Bestanden verplaatsen",
         "immichDownload": "Downloaden van Immich",
         "keywordSuggestions": "Trefwoordsuggesties",
-        "keywordRewrite": "Trefwoorden bijwerken"
+        "keywordRewrite": "Trefwoorden bijwerken",
+        "photoProxies": "Fotoproxy's"
       },
       "openInLibrary": "Openen in bibliotheek",
       "recent": "Recent",

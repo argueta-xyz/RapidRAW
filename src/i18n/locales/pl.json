@@ -1626,7 +1626,8 @@
         "move": "Przenoszenie plików",
         "immichDownload": "Pobieranie z Immich",
         "keywordSuggestions": "Sugestie słów kluczowych",
-        "keywordRewrite": "Aktualizacja słów kluczowych"
+        "keywordRewrite": "Aktualizacja słów kluczowych",
+        "photoProxies": "Proxy zdjęć"
       },
       "openInLibrary": "Otwórz w bibliotece",
       "recent": "Ostatnie",

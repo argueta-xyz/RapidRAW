@@ -116,6 +116,7 @@ export interface SupportedTypes {
 }
 
 export interface Progress {
+  bytes?: number;
   completed?: number;
   current?: number;
   stage?: string;

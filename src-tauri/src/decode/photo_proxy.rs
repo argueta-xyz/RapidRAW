@@ -53,6 +53,14 @@ pub fn beside(source: &Path) -> Option<PathBuf> {
     Some(source.with_file_name(format!(".{name}{EXTENSION}")))
 }
 
+pub fn source_name(proxy: &Path) -> Option<&str> {
+    proxy
+        .file_name()?
+        .to_str()?
+        .strip_prefix('.')?
+        .strip_suffix(EXTENSION)
+}
+
 pub fn is_proxy_file(path: &Path) -> bool {
     path.to_str().is_some_and(|path| path.ends_with(EXTENSION))
 }

@@ -35,6 +35,14 @@ type TransferEvent =
   | { state: 'progress'; current: number; total: number }
   | { state: 'done'; added: number; failed: number; error?: string };
 
+interface ProxiesEvent {
+  jobId: string;
+  current: number;
+  total: number;
+  bytes: number;
+  fileName: string | null;
+}
+
 interface ConflictEvent {
   path: string;
   fileName: string;
@@ -101,6 +109,10 @@ export function useImmichEvents(refreshLibrary: () => void) {
         } else if (payload.state === 'error') {
           toast.error(t('immich.toasts.downloadFailed', { error: payload.error }));
         }
+      }),
+      listen<ProxiesEvent>('immich-proxies', ({ payload }) => {
+        const { jobId, fileName, ...progress } = payload;
+        useProcessStore.getState().updateJob(jobId, { progress, stage: fileName ?? undefined });
       }),
       listen<ImmichSyncStatus>('immich-sync', ({ payload }) => {
         const previous = useImmichStore.getState().syncStatus;

@@ -1518,7 +1518,8 @@
         "move": "Chuyển tệp",
         "immichDownload": "Tải từ Immich",
         "keywordSuggestions": "Gợi ý từ khóa",
-        "keywordRewrite": "Cập nhật từ khóa"
+        "keywordRewrite": "Cập nhật từ khóa",
+        "photoProxies": "Bản xem nhẹ của ảnh"
       },
       "openInLibrary": "Mở trong thư viện",
       "recent": "Gần đây",

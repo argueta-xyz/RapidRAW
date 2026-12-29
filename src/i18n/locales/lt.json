@@ -1626,7 +1626,8 @@
         "move": "Perkelti failus",
         "immichDownload": "Atsisiuntimas iš Immich",
         "keywordSuggestions": "Raktažodžių pasiūlymai",
-        "keywordRewrite": "Raktažodžių atnaujinimas"
+        "keywordRewrite": "Raktažodžių atnaujinimas",
+        "photoProxies": "Nuotraukų tarpinės kopijos"
       },
       "openInLibrary": "Atidaryti bibliotekoje",
       "recent": "Naujausi",

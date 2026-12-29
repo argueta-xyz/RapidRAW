@@ -1572,7 +1572,8 @@
         "move": "Moure fitxers",
         "immichDownload": "Baixada d'Immich",
         "keywordSuggestions": "Suggeriments de paraules clau",
-        "keywordRewrite": "Actualització de paraules clau"
+        "keywordRewrite": "Actualització de paraules clau",
+        "photoProxies": "Intermediaris de fotos"
       },
       "openInLibrary": "Obre a la biblioteca",
       "recent": "Recents",

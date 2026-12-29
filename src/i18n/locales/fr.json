@@ -1572,7 +1572,8 @@
         "move": "Déplacement de fichiers",
         "immichDownload": "Téléchargement depuis Immich",
         "keywordSuggestions": "Suggestions de mots-clés",
-        "keywordRewrite": "Mise à jour des mots-clés"
+        "keywordRewrite": "Mise à jour des mots-clés",
+        "photoProxies": "Proxys photo"
       },
       "openInLibrary": "Ouvrir dans la bibliothèque",
       "recent": "Récent",

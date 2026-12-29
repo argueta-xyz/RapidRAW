@@ -1518,7 +1518,8 @@
         "move": "移動檔案",
         "immichDownload": "Immich 下載",
         "keywordSuggestions": "關鍵字建議",
-        "keywordRewrite": "關鍵字更新"
+        "keywordRewrite": "關鍵字更新",
+        "photoProxies": "照片代理"
       },
       "openInLibrary": "在圖庫中開啟",
       "recent": "最近",

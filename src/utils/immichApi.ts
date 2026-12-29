@@ -1,6 +1,7 @@
 import { invoke } from '@tauri-apps/api/core';
 import { ImageFile } from '../types/library';
 import { ImmichSettings } from '../types/settings';
+import { JobKind, JobStatus, useProcessStore } from '../store/useProcessStore';
 
 const IMMICH_ALBUM_PREFIX = 'immich:';
 export const IMMICH_UNASSIGNED_ID = `${IMMICH_ALBUM_PREFIX}unassigned`;
@@ -27,6 +28,8 @@ const ImmichInvokes = {
   MediaRefs: 'immich_media_refs',
   LinkMedia: 'immich_link_media',
   CancelDownload: 'immich_cancel_download',
+  DownloadProxies: 'immich_download_proxies',
+  CancelProxies: 'immich_cancel_proxies',
 } as const;
 
 export const DEFAULT_IMMICH_SETTINGS: ImmichSettings = {
@@ -154,6 +157,32 @@ export const linkImmichMedia = (media: Array<{ path: string; immich: ImmichMedia
   invoke<Array<ImmichOriginal | null>>(ImmichInvokes.LinkMedia, { media });
 
 export const cancelImmichDownload = (path: string) => invoke<void>(ImmichInvokes.CancelDownload, { path });
+
+export const usesPhotoProxies = (settings: ImmichSettings | undefined) =>
+  !!settings?.photoProxies && !!settings.previewServerUrl.trim();
+
+export const downloadPhotoProxies = async (images: string[] | Promise<string[]>, detail: string | null = null) => {
+  const { startJob, updateJob } = useProcessStore.getState();
+  const jobId = startJob(JobKind.PhotoProxies, { detail });
+  try {
+    const paths = await images;
+    if (useProcessStore.getState().jobs[jobId]?.status === JobStatus.Cancelling) {
+      updateJob(jobId, { status: JobStatus.Cancelled });
+      return;
+    }
+    const { cancelled, error } = await invoke<{ cancelled: boolean; error: string | null }>(
+      ImmichInvokes.DownloadProxies,
+      { jobId, paths },
+    );
+    if (cancelled) updateJob(jobId, { status: JobStatus.Cancelled });
+    else if (error) updateJob(jobId, { status: JobStatus.Error, error });
+    else updateJob(jobId, { status: JobStatus.Success });
+  } catch (err) {
+    updateJob(jobId, { status: JobStatus.Error, error: String(err) });
+  }
+};
+
+export const cancelPhotoProxies = (jobId: string) => invoke<void>(ImmichInvokes.CancelProxies, { jobId });
 
 export const getImmichSyncStatus = () => invoke<ImmichSyncStatus>(ImmichInvokes.SyncStatus);
 

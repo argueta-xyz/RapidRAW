@@ -26,6 +26,20 @@ pub fn immich_cancel_download(path: String) {
     files::cancel_download(Path::new(&path));
 }
 
+#[tauri::command]
+pub async fn immich_download_proxies(
+    job_id: String,
+    paths: Vec<String>,
+    app_handle: AppHandle,
+) -> Result<files::ProxiesReport, String> {
+    files::download_proxies(&app_handle, job_id, &paths).await
+}
+
+#[tauri::command]
+pub fn immich_cancel_proxies(job_id: String) {
+    files::cancel_proxies(&job_id);
+}
+
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ConnectionInfo {

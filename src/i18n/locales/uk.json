@@ -1626,7 +1626,8 @@
         "move": "Переміщення файлів",
         "immichDownload": "Завантаження з Immich",
         "keywordSuggestions": "Пропозиції ключових слів",
-        "keywordRewrite": "Оновлення ключових слів"
+        "keywordRewrite": "Оновлення ключових слів",
+        "photoProxies": "Проксі-файли фото"
       },
       "openInLibrary": "Відкрити в бібліотеці",
       "recent": "Нещодавні",
