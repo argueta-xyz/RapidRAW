@@ -1,4 +1,4 @@
-import { ReactNode, useMemo } from 'react';
+import { MouseEvent, ReactNode, useMemo } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import clsx from 'clsx';
 import {
@@ -7,6 +7,7 @@ import {
   ChevronRight,
   CloudOff,
   CloudUpload,
+  Download,
   Inbox,
   Library,
   RefreshCw,
@@ -19,9 +20,16 @@ import { FolderTreeSort } from '../../types/settings';
 import { SortDirection } from '../../types/library';
 import { DEFAULT_OPEN_SECTIONS, toggleOpenSection, useSettingsStore } from '../../store/useSettingsStore';
 import { TextVariants, TextWeights } from '../../types/typography';
-import { IMMICH_UNASSIGNED_ID, ImmichAlbum, toImmichAlbumId } from '../../utils/immichApi';
+import {
+  downloadAlbumProxies,
+  IMMICH_UNASSIGNED_ID,
+  ImmichAlbum,
+  toImmichAlbumId,
+  usesPhotoProxies,
+} from '../../utils/immichApi';
 import ImmichRow from './ImmichRow';
 import ImmichTimeline from './ImmichTimeline';
+import { useContextMenu } from '../../context/ContextMenuContext';
 import { useImmichStore } from '../../store/useImmichStore';
 
 interface ImmichSectionProps {
@@ -54,6 +62,7 @@ export default function ImmichSection({
   showImageCounts,
 }: ImmichSectionProps) {
   const { t } = useTranslation();
+  const { showContextMenu } = useContextMenu();
   const { isConfigured, albums, isLoading, error, syncStatus, loadAlbums } = useImmichStore(
     useShallow((state) => ({
       isConfigured: state.isConfigured,
@@ -68,6 +77,19 @@ export default function ImmichSection({
   const sort = appSettings?.folderTreeSort;
   const openSections = appSettings?.openTreeSections ?? DEFAULT_OPEN_SECTIONS;
   const isAlbumsOpen = openSections.includes(ALBUMS_SECTION);
+
+  const openAlbumMenu = (event: MouseEvent, albumId: string, albumName: string) => {
+    event.preventDefault();
+    event.stopPropagation();
+    if (!usesPhotoProxies(appSettings?.immich)) return;
+    showContextMenu(event.clientX, event.clientY, [
+      {
+        label: t('contextMenus.thumbnail.downloadPhotoProxies'),
+        icon: Download,
+        onClick: () => void downloadAlbumProxies(albumId, albumName),
+      },
+    ]);
+  };
 
   const query = searchQuery.trim().toLowerCase();
   const visibleAlbums = useMemo(() => {
@@ -129,6 +151,9 @@ export default function ImmichSection({
                         dropId={IMMICH_UNASSIGNED_ID}
                         isSelected={selectedAlbumId === IMMICH_UNASSIGNED_ID}
                         onSelect={() => onSelectAlbum(IMMICH_UNASSIGNED_ID, t('immich.section.unassigned'), [])}
+                        onContextMenu={(event) =>
+                          openAlbumMenu(event, IMMICH_UNASSIGNED_ID, t('immich.section.unassigned'))
+                        }
                         tooltip={t('immich.section.unassignedHint')}
                       />
                       <div className="my-1 mx-2 h-px bg-surface" />
@@ -144,6 +169,7 @@ export default function ImmichSection({
                       dropId={toImmichAlbumId(album.id)}
                       isSelected={toImmichAlbumId(album.id) === selectedAlbumId}
                       onSelect={() => onSelectAlbum(toImmichAlbumId(album.id), album.albumName, [])}
+                      onContextMenu={(event) => openAlbumMenu(event, toImmichAlbumId(album.id), album.albumName)}
                     />
                   ))}
                 </div>

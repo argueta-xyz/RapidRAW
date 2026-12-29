@@ -185,6 +185,12 @@ export const downloadPhotoProxies = async (images: string[] | Promise<string[]>,
   }
 };
 
+export const downloadAlbumProxies = (albumId: string, albumName: string) =>
+  downloadPhotoProxies(
+    getImmichAlbumImages(albumId).then((images) => images.map((image) => image.path)),
+    albumName,
+  );
+
 export const cancelPhotoProxies = (jobId: string) => invoke<void>(ImmichInvokes.CancelProxies, { jobId });
 
 export const getImmichSyncStatus = () => invoke<ImmichSyncStatus>(ImmichInvokes.SyncStatus);

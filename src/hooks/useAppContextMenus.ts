@@ -63,6 +63,7 @@ import {
   AppWindow,
   Settings,
   CopyCheck,
+  Download,
   Tags,
 } from 'lucide-react';
 import { toast } from 'react-toastify';
@@ -120,7 +121,14 @@ import {
 import { useLibraryActions } from './useLibraryActions';
 import { transferFiles } from './useFileOperations';
 import { globalImageCache } from '../utils/ImageLRUCache';
-import { immichAlbumOf, isImmichAlbumId, isImmichPath, removeFromImmichAlbum } from '../utils/immichApi';
+import {
+  downloadPhotoProxies,
+  immichAlbumOf,
+  isImmichAlbumId,
+  isImmichPath,
+  removeFromImmichAlbum,
+  usesPhotoProxies,
+} from '../utils/immichApi';
 import { useImmichStore } from '../store/useImmichStore';
 import {
   OPENED_ALBUM_ID,
@@ -736,6 +744,13 @@ export function useAppContextMenus(latestProps: UseAppContextMenusProps) {
         finalSelection = multiSelectedPaths;
       }
 
+      const selectedPaths = new Set(finalSelection);
+      const canDownloadPhotoProxies =
+        usesPhotoProxies(appSettings?.immich) &&
+        imageList.some(
+          (image) =>
+            selectedPaths.has(image.path) && image.is_cloud_placeholder && image.is_raw && isImmichPath(image.path),
+        );
       const copyLabel = fileLabel(t, 'copy', finalSelection);
       const renameLabel = fileLabel(t, 'rename', finalSelection);
       const deleteLabel = fileLabel(t, 'delete', finalSelection);
@@ -1267,6 +1282,15 @@ export function useAppContextMenus(latestProps: UseAppContextMenusProps) {
                     { paths: finalSelection },
                     t('library.duplicates.selectionName', { count: finalSelection.length }),
                   ),
+              },
+            ]
+          : []),
+        ...(canDownloadPhotoProxies
+          ? [
+              {
+                label: t('contextMenus.thumbnail.downloadPhotoProxies'),
+                icon: Download,
+                onClick: () => void downloadPhotoProxies(finalSelection),
               },
             ]
           : []),
